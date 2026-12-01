@@ -54,7 +54,7 @@ export function MobileNavMenu() {
         aria-controls="mobile-navigation"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setOpen((current) => !current)}
-        className="flex size-9 items-center justify-center rounded-lg text-[#6f7784] transition hover:bg-[#f7f8fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white/70 dark:hover:bg-white/10"
+        className="flex size-9 items-center justify-center rounded-lg text-[var(--text-muted)] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white/70 dark:hover:bg-white/10"
       >
         {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
       </button>
@@ -65,7 +65,7 @@ export function MobileNavMenu() {
           <div
             ref={panelRef}
             id="mobile-navigation"
-            className="fixed inset-x-0 top-16 z-40 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-[#eef0f3] bg-white p-3 shadow-lg dark:border-white/10 dark:bg-[#17191f]"
+            className="fixed inset-x-0 top-16 z-40 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-[var(--border-muted)] bg-white p-3 shadow-lg dark:border-white/10 dark:bg-black"
           >
             <nav aria-label="Main">
               <ul className="space-y-1">
@@ -82,11 +82,11 @@ export function MobileNavMenu() {
                         className={cn(
                           "flex h-11 items-center gap-3 rounded-lg px-4 text-sm font-extrabold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red",
                           active
-                            ? "bg-brand-red text-white"
-                            : "text-[#596170] hover:bg-[#f7f8fa] dark:text-white/70 dark:hover:bg-white/10",
+                            ? "bg-white text-brand-dark dark:bg-white/10 dark:text-white"
+                            : "text-[var(--text-muted)] hover:bg-white dark:text-white/70 dark:hover:bg-white/10",
                         )}
                       >
-                        <Icon className="size-4" aria-hidden="true" />
+                        <Icon className={cn("size-4", active ? "text-brand-red" : "text-[var(--text-muted)]")} aria-hidden="true" />
                         {item.label}
                         {badge ? (
                           <span className={cn("ml-auto rounded-full px-2 text-[11px]", active ? "bg-white text-brand-red" : "bg-brand-red text-white")}>

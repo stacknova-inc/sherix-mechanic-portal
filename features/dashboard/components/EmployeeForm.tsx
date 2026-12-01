@@ -89,22 +89,22 @@ export function EmployeeForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="p-6">
       <div className="mb-6">
-        <label className="mb-3 block text-sm font-semibold uppercase text-gray-900 dark:text-white">
+        <label className="mb-3 block text-sm font-semibold uppercase text-[var(--text-muted)] dark:text-white">
           Profile Photo
         </label>
         <div className="flex items-center gap-4">
           <img
             src={previewUrl}
             alt="Profile preview"
-            className="size-16 rounded-full border-2 border-gray-200 object-cover"
+            className="size-16 rounded-full border-2 border-[var(--border-muted)] object-cover"
           />
-          <label className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-dashed border-gray-300 px-4 py-3 hover:border-gray-400 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-white/10">
-            <Upload size={18} className="text-gray-600" />
+          <label className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-dashed border-[var(--border-muted)] px-4 py-3 hover:border-[var(--border-muted)] hover:bg-[var(--surface-subtle)] dark:border-white/10 dark:hover:bg-white/10">
+            <Upload size={18} className="text-[var(--text-muted)]" />
             <div>
-              <p className="text-sm font-medium text-gray-700 dark:text-white/75">
+              <p className="text-sm font-medium text-[var(--text-muted)] dark:text-white/75">
                 Click to upload photo
               </p>
-              <p className="text-xs text-gray-500 dark:text-white/45">
+              <p className="text-xs text-[var(--text-muted)] dark:text-white/45">
                 Square JPG or PNG, max 2MB.
               </p>
             </div>
@@ -131,34 +131,34 @@ export function EmployeeForm({
           </label>
         </div>
         {errors.profilePhoto ? (
-          <p className="mt-2 text-sm text-red-600">{errors.profilePhoto.message}</p>
+          <p className="mt-2 text-sm text-brand-red">{errors.profilePhoto.message}</p>
         ) : null}
       </div>
 
       <div className="mb-4 grid gap-4 md:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-white/70">
-            Full Name <span className="text-red-600">*</span>
+          <label className="mb-1 block text-sm font-medium text-[var(--text-muted)] dark:text-white/70">
+            Full Name <span className="text-brand-red">*</span>
           </label>
           <input
             type="text"
             placeholder="e.g. Robert Smith"
             disabled={isSubmitting}
-            className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:disabled:bg-white/10"
+            className="w-full rounded-md border border-[var(--border-muted)] bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-red/35 disabled:bg-[var(--surface-subtle)] dark:border-white/10 dark:bg-white/5 dark:text-white dark:disabled:bg-white/10"
             {...register("name", { required: "Full name is required." })}
           />
           {errors.name ? (
-            <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>
+            <p className="mt-1 text-sm text-brand-red">{errors.name.message}</p>
           ) : null}
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-white/70">
+          <label className="mb-1 block text-sm font-medium text-[var(--text-muted)] dark:text-white/70">
             Experience Level
           </label>
           <select
             disabled={isSubmitting}
-            className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:disabled:bg-white/10"
+            className="w-full rounded-md border border-[var(--border-muted)] bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-red/35 disabled:bg-[var(--surface-subtle)] dark:border-white/10 dark:bg-white/5 dark:text-white dark:disabled:bg-white/10"
             {...register("levelOfExperience", {
               required: "Experience level is required.",
             })}
@@ -174,34 +174,34 @@ export function EmployeeForm({
 
       <div className="mb-4 grid gap-4 md:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-white/70">
-            Phone Number <span className="text-red-600">*</span>
+          <label className="mb-1 block text-sm font-medium text-[var(--text-muted)] dark:text-white/70">
+            Phone Number <span className="text-brand-red">*</span>
           </label>
           <input
             type="tel"
             placeholder="(555) 000-0000"
             disabled={isSubmitting}
-            className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:disabled:bg-white/10"
+            className="w-full rounded-md border border-[var(--border-muted)] bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-red/35 disabled:bg-[var(--surface-subtle)] dark:border-white/10 dark:bg-white/5 dark:text-white dark:disabled:bg-white/10"
             {...register("phoneNumber", {
               required: "Phone number is required.",
             })}
           />
           {errors.phoneNumber ? (
-            <p className="mt-1 text-sm text-red-600">
+            <p className="mt-1 text-sm text-brand-red">
               {errors.phoneNumber.message}
             </p>
           ) : null}
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-white/70">
-            Email Address <span className="text-red-600">*</span>
+          <label className="mb-1 block text-sm font-medium text-[var(--text-muted)] dark:text-white/70">
+            Email Address <span className="text-brand-red">*</span>
           </label>
           <input
             type="email"
             placeholder="r.smith@autofix.com"
             disabled={isSubmitting}
-            className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:disabled:bg-white/10"
+            className="w-full rounded-md border border-[var(--border-muted)] bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-red/35 disabled:bg-[var(--surface-subtle)] dark:border-white/10 dark:bg-white/5 dark:text-white dark:disabled:bg-white/10"
             {...register("email", {
               required: "Email is required.",
               pattern: {
@@ -211,15 +211,15 @@ export function EmployeeForm({
             })}
           />
           {errors.email ? (
-            <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+            <p className="mt-1 text-sm text-brand-red">{errors.email.message}</p>
           ) : null}
         </div>
       </div>
 
       <div className="mb-4 grid gap-4 md:grid-cols-2">
         <div>
-          <p id="employee-services-label" className="mb-1 block text-sm font-medium text-gray-700 dark:text-white/70">
-            Services <span className="text-red-600">*</span>
+          <p id="employee-services-label" className="mb-1 block text-sm font-medium text-[var(--text-muted)] dark:text-white/70">
+            Services <span className="text-brand-red">*</span>
           </p>
           <Controller
             control={control}
@@ -249,15 +249,15 @@ export function EmployeeForm({
             )}
           />
           {errors.serviceIds ? (
-            <p id="employee-services-error" className="mt-1 text-sm text-red-600">
+            <p id="employee-services-error" className="mt-1 text-sm text-brand-red">
               {errors.serviceIds.message}
             </p>
           ) : null}
         </div>
 
         <div>
-          <p id="employee-issues-label" className="mb-1 block text-sm font-medium text-gray-700 dark:text-white/70">
-            Issues handled <span className="text-red-600">*</span>
+          <p id="employee-issues-label" className="mb-1 block text-sm font-medium text-[var(--text-muted)] dark:text-white/70">
+            Issues handled <span className="text-brand-red">*</span>
           </p>
           <Controller
             control={control}
@@ -282,11 +282,11 @@ export function EmployeeForm({
             )}
           />
           {errors.issueIds ? (
-            <p id="employee-issues-error" className="mt-1 text-sm text-red-600">
+            <p id="employee-issues-error" className="mt-1 text-sm text-brand-red">
               {errors.issueIds.message}
             </p>
           ) : (
-            <p id="employee-issues-help" className="mt-1 text-xs text-gray-500 dark:text-white/45">
+            <p id="employee-issues-help" className="mt-1 text-xs text-[var(--text-muted)] dark:text-white/45">
               {selectedServiceIds.length === 0
                 ? "Select services first to choose the issues this employee handles."
                 : "Only issues for the selected services are listed."}
@@ -297,13 +297,13 @@ export function EmployeeForm({
 
       <div className="mb-6 grid gap-4 md:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-white/70">
-            Date of Birth <span className="text-red-600">*</span>
+          <label className="mb-1 block text-sm font-medium text-[var(--text-muted)] dark:text-white/70">
+            Date of Birth <span className="text-brand-red">*</span>
           </label>
           <input
             type="date"
             disabled={isSubmitting}
-            className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:disabled:bg-white/10"
+            className="w-full rounded-md border border-[var(--border-muted)] bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-red/35 disabled:bg-[var(--surface-subtle)] dark:border-white/10 dark:bg-white/5 dark:text-white dark:disabled:bg-white/10"
             {...register("dateOfBirth", {
               required: "Date of birth is required.",
               validate: (dateOfBirth) => {
@@ -316,26 +316,26 @@ export function EmployeeForm({
             })}
           />
           {errors.dateOfBirth ? (
-            <p className="mt-1 text-sm text-red-600">
+            <p className="mt-1 text-sm text-brand-red">
               {errors.dateOfBirth.message}
             </p>
           ) : null}
         </div>
       </div>
 
-      <div className="flex justify-end gap-3 border-t border-gray-200 pt-4 dark:border-white/10">
+      <div className="flex justify-end gap-3 border-t border-[var(--border-muted)] pt-4 dark:border-white/10">
         <button
           type="button"
           onClick={onCancel}
           disabled={isSubmitting}
-          className="rounded-md border border-gray-300 bg-white px-4 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 dark:border-white/10 dark:bg-transparent dark:text-white/70 dark:hover:bg-white/10"
+          className="rounded-md border border-[var(--border-muted)] bg-white px-4 py-1.5 text-sm font-medium text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] disabled:opacity-50 dark:border-white/10 dark:bg-transparent dark:text-white/70 dark:hover:bg-white/10"
         >
           Discard
         </button>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-md bg-red-600 px-4 py-1.5 text-sm font-bold text-white hover:bg-red-700 disabled:opacity-50"
+          className="rounded-md bg-brand-dark px-4 py-1.5 text-sm font-bold text-white hover:bg-black disabled:opacity-50"
         >
           {isSubmitting ? "Saving..." : "Save"}
         </button>
@@ -343,3 +343,4 @@ export function EmployeeForm({
     </form>
   );
 }
+

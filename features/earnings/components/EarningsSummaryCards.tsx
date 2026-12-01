@@ -25,18 +25,18 @@ function SummaryCard({
   icon: LucideIcon;
 }) {
   return (
-    <section className="rounded-xl border border-[#eef0f3] bg-white p-5 shadow-card dark:border-white/10 dark:bg-[#1b1d22]">
+    <section className="rounded-xl border border-[var(--border-muted)] bg-white p-5 shadow-card dark:border-white/10 dark:bg-black">
       <div className="flex items-start justify-between gap-3">
         <h2 className="text-sm font-extrabold text-brand-dark dark:text-white">{title}</h2>
         <span
           aria-hidden="true"
-          className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#eef0f3] text-[#8f96a3] dark:border-white/10"
+          className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-muted)] text-[var(--text-muted)] dark:border-white/10"
         >
           <Icon className="size-4" />
         </span>
       </div>
       <p className="mt-6 break-words text-xl font-bold tracking-tight text-brand-dark dark:text-white">{value}</p>
-      <p className="mt-1 text-[11px] font-semibold text-[#7a828f] dark:text-white/50">{helper}</p>
+      <p className="mt-1 text-[11px] font-semibold text-[var(--text-muted)] dark:text-white/50">{helper}</p>
     </section>
   );
 }

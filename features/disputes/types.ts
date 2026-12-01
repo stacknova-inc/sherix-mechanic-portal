@@ -27,6 +27,8 @@ export interface DisputeEvidence {
   sizeBytes: number;
   uploadedBy: DisputeParty;
   uploadedAt: string;
+  /** Optional short-lived URL returned by the company disputes endpoint. */
+  downloadUrl?: string;
 }
 
 export interface DisputeResolution {

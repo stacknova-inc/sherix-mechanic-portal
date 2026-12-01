@@ -80,7 +80,7 @@ export function AdminProfileStep() {
         <h1 className="text-[22px] font-extrabold tracking-[-0.01em] text-brand-dark dark:text-white">
           Create Admin Profile
         </h1>
-        <p className="mt-2 text-[12px] font-medium text-[#8f96a3] dark:text-white/55">
+        <p className="mt-2 text-[12px] font-medium text-[var(--text-muted)] dark:text-white/55">
           Enter the credentials for the primary administrator account.
         </p>
       </div>
@@ -92,19 +92,19 @@ export function AdminProfileStep() {
         <TextField label="Confirm Password" placeholder="Confirm password" type="password" icon={LockKeyhole} registration={register("confirmPassword")} error={errors.confirmPassword} isPassword />
         <div className="md:col-span-2">
           <div className="mb-2 flex items-center gap-2">
-            <BriefcaseBusiness className="size-[14px] text-[#9ba3ae]" />
+            <BriefcaseBusiness className="size-[14px] text-[var(--text-muted)]" />
             <span className="auth-label mb-0">Services <span className="text-brand-red">*</span></span>
           </div>
           {servicesQuery.isLoading ? (
-            <div className="rounded-[8px] border border-[#dfe3e9] bg-white px-3 py-4 text-[12px] font-semibold text-[#687181] dark:border-white/10 dark:bg-[#202329] dark:text-white/60">
+            <div className="rounded-[8px] border border-[var(--border-muted)] bg-white px-3 py-4 text-[12px] font-semibold text-[var(--text-muted)] dark:border-white/10 dark:bg-black dark:text-white/60">
               Loading services...
             </div>
           ) : servicesQuery.isError ? (
-            <div className="rounded-[8px] border border-brand-red bg-[#fff4f6] px-3 py-4 text-[12px] font-semibold text-brand-red">
+            <div className="rounded-[8px] border border-brand-red bg-white px-3 py-4 text-[12px] font-semibold text-brand-red">
               Unable to load active services. Check the console for request details.
             </div>
           ) : !servicesQuery.data?.length ? (
-            <div className="rounded-[8px] border border-[#dfe3e9] bg-white px-3 py-4 text-[12px] font-semibold text-[#687181] dark:border-white/10 dark:bg-[#202329] dark:text-white/60">
+            <div className="rounded-[8px] border border-[var(--border-muted)] bg-white px-3 py-4 text-[12px] font-semibold text-[var(--text-muted)] dark:border-white/10 dark:bg-black dark:text-white/60">
               No active services are available right now.
             </div>
           ) : (
@@ -118,10 +118,10 @@ export function AdminProfileStep() {
                   type="button"
                   onClick={() => toggleService(service.id)}
                   className={cn(
-                    "flex min-h-[48px] items-center gap-3 rounded-[8px] border bg-white px-3 text-left transition dark:bg-[#202329]",
+                    "flex min-h-[48px] items-center gap-3 rounded-[8px] border bg-white px-3 text-left transition dark:bg-black",
                     selected
-                      ? "border-brand-red bg-[#fff4f6] text-brand-dark shadow-[0_10px_18px_rgba(228,7,47,0.08)] dark:bg-brand-red/10 dark:text-white"
-                      : "border-[#dfe3e9] text-[#687181] hover:border-brand-red dark:border-white/10 dark:text-white/60",
+                      ? "border-brand-red bg-white text-brand-dark shadow-[0_10px_18px_rgba(253,48,48,0.08)] dark:bg-brand-red/10 dark:text-white"
+                      : "border-[var(--border-muted)] text-[var(--text-muted)] hover:border-brand-red dark:border-white/10 dark:text-white/60",
                   )}
                 >
                   <span
@@ -129,14 +129,14 @@ export function AdminProfileStep() {
                       "flex size-5 shrink-0 items-center justify-center rounded border",
                       selected
                         ? "border-brand-red bg-brand-red text-white"
-                        : "border-[#cfd4dc] bg-white text-transparent dark:border-white/20 dark:bg-transparent",
+                        : "border-[var(--border-muted)] bg-white text-transparent dark:border-white/20 dark:bg-transparent",
                     )}
                   >
                     <Check className="size-3.5" />
                   </span>
                   <span>
                     <span className="block text-[12px] font-extrabold">{service.name}</span>
-                    <span className="mt-0.5 block text-[10px] font-medium text-[#9aa1ad]">
+                    <span className="mt-0.5 block text-[10px] font-medium text-[var(--text-muted)]">
                       {service.id}
                     </span>
                   </span>
@@ -151,10 +151,10 @@ export function AdminProfileStep() {
         </div>
       </div>
 
-      <label className="mt-6 flex min-h-[70px] items-start gap-3 rounded-[8px] border border-[#eef0f3] bg-[#fafafa] px-4 py-3 dark:border-white/10 dark:bg-white/[0.03]">
+      <label className="mt-6 flex min-h-[70px] items-start gap-3 rounded-[8px] border border-[var(--border-muted)] bg-white px-4 py-3 dark:border-white/10 dark:bg-white/[0.03]">
         <input
           type="checkbox"
-          className="mt-1 size-4 rounded border-[#9da4ae] text-brand-red focus:ring-brand-red"
+          className="mt-1 size-4 rounded border-[var(--border-muted)] text-brand-red focus:ring-brand-red"
           name={agreementRegistration.name}
           ref={agreementRegistration.ref}
           onBlur={agreementRegistration.onBlur}
@@ -171,43 +171,43 @@ export function AdminProfileStep() {
               event.preventDefault();
               setAgreementOpen(true);
             }}
-            className="block text-left text-[11px] font-extrabold text-[#363b44] underline decoration-[#d8dce3] underline-offset-2 dark:text-white"
+            className="block text-left text-[11px] font-extrabold text-[var(--text-muted)] underline decoration-[var(--border-muted)] underline-offset-2 dark:text-white"
           >
             Read and accept the signed agreement
           </button>
-          <span className="mt-1 block max-w-[550px] text-[10px] font-medium leading-4 text-[#8c94a0] dark:text-white/50">
+          <span className="mt-1 block max-w-[550px] text-[10px] font-medium leading-4 text-[var(--text-muted)] dark:text-white/50">
             Open the agreement to review the setup responsibilities before ticking this box.
           </span>
           {errors.signedAgreementAccepted ? <span className="auth-error">{errors.signedAgreementAccepted.message}</span> : null}
         </span>
       </label>
 
-      <div className="mt-7 flex items-center justify-between border-t border-[#edf0f3] pt-5 dark:border-white/10">
+      <div className="mt-7 flex items-center justify-between border-t border-[var(--border-muted)] pt-5 dark:border-white/10">
         <button type="button" onClick={previousStep} className="flex h-[38px] items-center gap-2 px-2 text-[12px] font-semibold text-brand-dark dark:text-white">
           <span className="text-[16px] leading-none">&lsaquo;</span> Back
         </button>
-        <button type="submit" className="flex h-[38px] w-[128px] items-center justify-center rounded-[8px] bg-brand-red text-[12px] font-extrabold text-white">
+        <button type="submit" className="flex h-[38px] w-[128px] items-center justify-center rounded-[8px] bg-brand-dark text-[12px] font-extrabold text-white hover:bg-black">
           Review
         </button>
       </div>
 
       {agreementOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4">
-          <div className="w-full max-w-[560px] rounded-[10px] bg-white shadow-[0_24px_70px_rgba(17,24,39,0.2)] dark:bg-[#1b1d22]">
-            <div className="flex h-[58px] items-center gap-3 border-b border-[#edf0f3] px-5 dark:border-white/10">
-              <span className="flex size-8 items-center justify-center rounded-[8px] bg-[#ffe8ee] text-brand-red">
+          <div className="w-full max-w-[560px] rounded-[10px] bg-white shadow-[0_24px_70px_rgba(0,0,0,0.2)] dark:bg-black">
+            <div className="flex h-[58px] items-center gap-3 border-b border-[var(--border-muted)] px-5 dark:border-white/10">
+              <span className="flex size-8 items-center justify-center rounded-[8px] bg-white text-brand-red">
                 <FileText className="size-4" />
               </span>
               <h2 className="text-[15px] font-extrabold text-brand-dark dark:text-white">Signed Agreement</h2>
               <button
                 type="button"
                 onClick={() => setAgreementOpen(false)}
-                className="ml-auto flex size-8 items-center justify-center rounded-full text-[#8f96a3] hover:bg-[#f5f6f8]"
+                className="ml-auto flex size-8 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-white"
               >
                 <X className="size-4" />
               </button>
             </div>
-            <div className="max-h-[360px] overflow-y-auto px-5 py-4 text-[12px] font-medium leading-6 text-[#5f6672] dark:text-white/65">
+            <div className="max-h-[360px] overflow-y-auto px-5 py-4 text-[12px] font-medium leading-6 text-[var(--text-muted)] dark:text-white/65">
               <p className="mb-3">
                 By accepting this agreement, the administrator confirms that the provided business and identity information is accurate and belongs to the company being registered.
               </p>
@@ -221,11 +221,11 @@ export function AdminProfileStep() {
                 Acceptance of this agreement authorizes Sherix Admin to use the submitted information for onboarding, compliance checks, and account setup.
               </p>
             </div>
-            <div className="flex items-center justify-end gap-3 border-t border-[#edf0f3] px-5 py-4 dark:border-white/10">
+            <div className="flex items-center justify-end gap-3 border-t border-[var(--border-muted)] px-5 py-4 dark:border-white/10">
               <button
                 type="button"
                 onClick={() => setAgreementOpen(false)}
-                className="h-[38px] rounded-[8px] border border-[#dfe3e9] px-4 text-[12px] font-extrabold text-brand-dark dark:border-white/10 dark:text-white"
+                className="h-[38px] rounded-[8px] border border-[var(--border-muted)] px-4 text-[12px] font-extrabold text-brand-dark dark:border-white/10 dark:text-white"
               >
                 Close
               </button>
@@ -235,7 +235,7 @@ export function AdminProfileStep() {
                   setValue("signedAgreementAccepted", true, { shouldValidate: true });
                   setAgreementOpen(false);
                 }}
-                className="h-[38px] rounded-[8px] bg-brand-red px-5 text-[12px] font-extrabold text-white"
+                className="h-[38px] rounded-[8px] bg-brand-dark px-5 text-[12px] font-extrabold text-white hover:bg-black"
               >
                 I Accept Agreement
               </button>
@@ -246,3 +246,4 @@ export function AdminProfileStep() {
     </form>
   );
 }
+

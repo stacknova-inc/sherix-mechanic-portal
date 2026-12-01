@@ -28,25 +28,25 @@ export function SectionCard({
     <section
       aria-labelledby={headingId}
       className={cn(
-        "rounded-xl border border-[#eef0f3] bg-white shadow-card dark:border-white/10 dark:bg-[#1b1d22]",
+        "rounded-2xl border border-[var(--border-muted)] bg-white dark:border-white/10 dark:bg-black",
         className,
       )}
     >
-      <div className="flex flex-col gap-3 border-b border-[#f0f2f5] px-5 py-4 dark:border-white/10 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 border-b border-[var(--border-muted)] px-6 py-5 dark:border-white/10 sm:flex-row sm:items-center">
         <div className="mr-auto min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 id={headingId} className="text-lg font-extrabold text-brand-dark dark:text-white">
+            <h2 id={headingId} className="text-[17px] font-bold tracking-tight text-brand-dark dark:text-white">
               {title}
             </h2>
             {badge}
           </div>
           {description ? (
-            <p className="mt-0.5 text-xs font-semibold text-[#8f96a3]">{description}</p>
+            <p className="mt-1 text-[13px] font-medium text-[var(--text-muted)]">{description}</p>
           ) : null}
         </div>
         {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
       </div>
-      <div className={flush ? undefined : "p-5"}>{children}</div>
+      <div className={flush ? undefined : "p-6"}>{children}</div>
     </section>
   );
 }

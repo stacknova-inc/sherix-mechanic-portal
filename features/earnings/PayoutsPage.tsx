@@ -51,7 +51,7 @@ export function PayoutsPage() {
           onToDateChange={setToDate}
         />
         {range === "custom" && !period ? (
-          <p role="status" className="text-sm font-semibold text-[#6f7784]">Choose both dates to load payout statistics.</p>
+          <p role="status" className="text-sm font-semibold text-[var(--text-muted)]">Choose both dates to load payout statistics.</p>
         ) : (
           <FinancialStatsCards
             title="Payout statistics"

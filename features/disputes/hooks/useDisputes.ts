@@ -11,7 +11,7 @@ import {
 import type { DisputeDetail, DisputeListParams, DisputeResponseInput } from "@/features/disputes/types";
 import { useToast } from "@/hooks/use-toast";
 import { getApiErrorMessage } from "@/services/api-error";
-import { isCompanyAdmin, useAuthStore } from "@/store/auth-store";
+import { useAuthStore } from "@/store/auth-store";
 
 export const disputesQueryKeys = {
   all: ["disputes"] as const,
@@ -20,8 +20,8 @@ export const disputesQueryKeys = {
 };
 
 function useCanFetch() {
-  const { hasHydrated, token, user } = useAuthStore();
-  return hasHydrated && Boolean(token && isCompanyAdmin(user));
+  const { hasHydrated, token } = useAuthStore();
+  return hasHydrated && Boolean(token);
 }
 
 export function useDisputes(params: DisputeListParams) {
