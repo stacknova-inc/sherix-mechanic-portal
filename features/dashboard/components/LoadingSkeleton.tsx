@@ -16,7 +16,7 @@ export function LoadingSkeleton({ label, rows = 4, rowClassName = "h-12", classN
         <div
           key={index}
           aria-hidden="true"
-          className={cn("animate-pulse rounded-lg bg-[#f1f3f6] dark:bg-white/10", rowClassName)}
+          className={cn("animate-pulse rounded-lg bg-white dark:bg-white/10", rowClassName)}
         />
       ))}
     </div>

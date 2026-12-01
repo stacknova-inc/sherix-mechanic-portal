@@ -61,10 +61,10 @@ export function MechanicQualityTable({ rows, currency, periodLabel }: MechanicQu
 
   return (
     <div>
-      <div className="border-b border-[#f0f2f5] p-5 dark:border-white/10">
+      <div className="border-b border-[var(--border-muted)] p-5 dark:border-white/10">
         <label htmlFor="quality-search" className="sr-only">Filter mechanics by name</label>
         <div className="relative max-w-sm">
-          <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#8f96a3]" aria-hidden="true" />
+          <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--text-muted)]" aria-hidden="true" />
           <input
             id="quality-search"
             type="search"
@@ -86,10 +86,10 @@ export function MechanicQualityTable({ rows, currency, periodLabel }: MechanicQu
       ) : (
         <>
           <div className="hidden overflow-x-auto md:block">
-            <table className="w-full border-collapse text-left text-sm">
+            <table className="dashboard-data-table">
               <caption className="sr-only">Mechanic quality and earnings, {periodLabel}. Column headers sort the table.</caption>
               <thead>
-                <tr className="text-[11px] font-extrabold uppercase text-[#8a929e]">
+                <tr>
                   {COLUMNS.map((column) => {
                     const active = sortKey === column.key;
                     const Icon = !active ? ArrowUpDown : direction === "asc" ? ArrowUp : ArrowDown;
@@ -118,8 +118,8 @@ export function MechanicQualityTable({ rows, currency, periodLabel }: MechanicQu
                 {visibleRows.map((row) => {
                   const values = cells(row);
                   return (
-                    <tr key={row.mechanicId} className="border-t border-[#f3f5f7] dark:border-white/10">
-                      <th scope="row" className="px-5 py-3 font-extrabold text-[#343a45] dark:text-white/85">{row.mechanicName}</th>
+                      <tr key={row.mechanicId}>
+                      <th scope="row" className="px-5 py-3 font-extrabold text-[var(--text-muted)] dark:text-white/85">{row.mechanicName}</th>
                       <td className="px-4 py-3 text-right">{values.acceptanceRate}</td>
                       <td className="px-4 py-3 text-right">{values.avgResponseMinutes}</td>
                       <td className="whitespace-nowrap px-4 py-3 text-right">{values.averageRating}</td>
@@ -133,7 +133,7 @@ export function MechanicQualityTable({ rows, currency, periodLabel }: MechanicQu
           </div>
 
           <div className="p-4 md:hidden">
-            <label htmlFor="quality-sort-mobile" className="mb-1.5 block text-[11px] font-extrabold uppercase text-[#8a929e]">Sort by</label>
+            <label htmlFor="quality-sort-mobile" className="mb-1.5 block text-[11px] font-extrabold uppercase text-[var(--text-muted)]">Sort by</label>
             <select
               id="quality-sort-mobile"
               value={`${sortKey}:${direction}`}
@@ -153,12 +153,12 @@ export function MechanicQualityTable({ rows, currency, periodLabel }: MechanicQu
               {visibleRows.map((row) => {
                 const values = cells(row);
                 return (
-                  <li key={row.mechanicId} className="rounded-xl border border-[#eef0f3] p-4 dark:border-white/10">
+                  <li key={row.mechanicId} className="rounded-xl border border-[var(--border-muted)] p-4 dark:border-white/10">
                     <p className="font-extrabold text-brand-dark dark:text-white">{row.mechanicName}</p>
                     <dl className="mt-3 grid grid-cols-2 gap-3 text-xs">
                       {COLUMNS.slice(1).map((column) => (
                         <div key={column.key}>
-                          <dt className="font-extrabold text-[#8f96a3]">{column.label}</dt>
+                          <dt className="font-extrabold text-[var(--text-muted)]">{column.label}</dt>
                           <dd className="mt-1 text-sm">{values[column.key as Exclude<QualitySortKey, "mechanicName">]}</dd>
                         </div>
                       ))}

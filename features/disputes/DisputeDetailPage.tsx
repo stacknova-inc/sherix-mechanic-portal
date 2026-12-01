@@ -5,7 +5,6 @@ import { ArrowLeft, Download, FileText, Image as ImageIcon, Lock } from "lucide-
 import { EmptyState } from "@/features/dashboard/components/EmptyState";
 import { LoadingSkeleton } from "@/features/dashboard/components/LoadingSkeleton";
 import { QueryErrorState } from "@/features/dashboard/components/QueryErrorState";
-import { SampleDataBadge } from "@/features/dashboard/components/SampleDataBadge";
 import { SectionCard } from "@/features/dashboard/components/SectionCard";
 import { DashboardShell } from "@/features/dashboard/layouts/DashboardShell";
 import { DisputeResponseForm } from "@/features/disputes/components/DisputeResponseForm";
@@ -34,8 +33,8 @@ const OUTCOME_LABELS: Record<NonNullable<DisputeDetail["resolution"]>["outcome"]
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-[11px] font-extrabold uppercase text-[#8a929e]">{label}</dt>
-      <dd className="mt-1 break-words text-sm font-semibold text-[#343a45] dark:text-white/80">{children}</dd>
+      <dt className="text-[11px] font-extrabold uppercase text-[var(--text-muted)]">{label}</dt>
+      <dd className="mt-1 break-words text-sm font-semibold text-[var(--text-muted)] dark:text-white/80">{children}</dd>
     </div>
   );
 }
@@ -44,23 +43,23 @@ function EvidenceList({ dispute }: { dispute: DisputeDetail }) {
   const download = useEvidenceDownload(dispute.id);
 
   if (!dispute.evidence.length) {
-    return <p className="text-sm text-[#6f7784] dark:text-white/55">No evidence has been submitted yet.</p>;
+    return <p className="text-sm text-[var(--text-muted)] dark:text-white/55">No evidence has been submitted yet.</p>;
   }
 
   return (
-    <ul className="divide-y divide-[#f3f5f7] dark:divide-white/10">
+    <ul className="divide-y divide-[var(--border-muted)] dark:divide-white/10">
       {dispute.evidence.map((item) => {
         const Icon = isImageType(item.mimeType) ? ImageIcon : FileText;
         const isDownloading = download.isPending && download.variables === item.id;
 
         return (
           <li key={item.id} className="flex items-center gap-3 py-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f5f7] text-[#687386] dark:bg-white/10" aria-hidden="true">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-[var(--text-muted)] dark:bg-white/10" aria-hidden="true">
               <Icon className="size-5" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-extrabold text-brand-dark dark:text-white" title={item.fileName}>{item.fileName}</p>
-              <p className="text-xs text-[#8f96a3]">
+              <p className="text-xs text-[var(--text-muted)]">
                 {PARTY_LABELS[item.uploadedBy]} · {formatBytes(item.sizeBytes)} · {formatDateTime(item.uploadedAt)}
               </p>
             </div>
@@ -69,7 +68,7 @@ function EvidenceList({ dispute }: { dispute: DisputeDetail }) {
               onClick={() => download.mutate(item.id)}
               disabled={isDownloading}
               aria-label={`Download ${item.fileName}`}
-              className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#e5e8ee] text-[#4b535f] transition hover:border-brand-red hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red disabled:opacity-60 dark:border-white/10 dark:text-white/80"
+              className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-muted)] text-[var(--text-muted)] transition hover:border-brand-red hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red disabled:opacity-60 dark:border-white/10 dark:text-white/80"
             >
               <Download className="size-4" aria-hidden="true" />
             </button>
@@ -97,9 +96,9 @@ function DisputeContent({ dispute }: { dispute: DisputeDetail }) {
             <Detail label="Last updated">{formatDateTime(dispute.updatedAt)}</Detail>
             <Detail label="Response due">{dispute.responseDueAt ? formatDateTime(dispute.responseDueAt) : "No response due"}</Detail>
           </dl>
-          <div className="mt-5 rounded-xl bg-[#f7f8fa] p-4 dark:bg-white/[0.04]">
-            <p className="text-[11px] font-extrabold uppercase text-[#8a929e]">Customer&apos;s statement</p>
-            <p className="mt-1 text-sm text-[#343a45] dark:text-white/80">&ldquo;{dispute.customerStatement}&rdquo;</p>
+          <div className="mt-5 rounded-xl bg-white p-4 dark:bg-white/[0.04]">
+            <p className="text-[11px] font-extrabold uppercase text-[var(--text-muted)]">Customer&apos;s statement</p>
+            <p className="mt-1 text-sm text-[var(--text-muted)] dark:text-white/80">&ldquo;{dispute.customerStatement}&rdquo;</p>
           </div>
         </SectionCard>
 
@@ -126,15 +125,15 @@ function DisputeContent({ dispute }: { dispute: DisputeDetail }) {
         </SectionCard>
 
         <SectionCard title="Timeline" className="xl:col-span-2">
-          <ol className="relative space-y-4 border-l border-[#e5e8ee] pl-5 dark:border-white/10">
+          <ol className="relative space-y-4 border-l border-[var(--border-muted)] pl-5 dark:border-white/10">
             {dispute.timeline.map((event) => (
               <li key={event.id} className="relative">
-                <span className="absolute -left-[25px] top-1.5 size-2.5 rounded-full bg-brand-red ring-4 ring-white dark:ring-[#1b1d22]" aria-hidden="true" />
+                <span className="absolute -left-[25px] top-1.5 size-2.5 rounded-full bg-brand-red ring-4 ring-white dark:ring-[var(--border-muted)]" aria-hidden="true" />
                 <p className="text-sm font-extrabold text-brand-dark dark:text-white">{event.label}</p>
-                <p className="text-xs font-semibold text-[#8f96a3]">
+                <p className="text-xs font-semibold text-[var(--text-muted)]">
                   <time dateTime={event.at}>{formatDateTime(event.at)}</time> · {PARTY_LABELS[event.actor]}
                 </p>
-                {event.note ? <p className="mt-1 text-sm text-[#596170] dark:text-white/65">{event.note}</p> : null}
+                {event.note ? <p className="mt-1 text-sm text-[var(--text-muted)] dark:text-white/65">{event.note}</p> : null}
               </li>
             ))}
           </ol>
@@ -149,13 +148,13 @@ function DisputeContent({ dispute }: { dispute: DisputeDetail }) {
         <SectionCard title="Your company's response">
           {dispute.companyResponse ? (
             <div>
-              <p className="whitespace-pre-line text-sm text-[#343a45] dark:text-white/80">{dispute.companyResponse.message}</p>
-              <p className="mt-2 text-xs font-semibold text-[#8f96a3]">
+              <p className="whitespace-pre-line text-sm text-[var(--text-muted)] dark:text-white/80">{dispute.companyResponse.message}</p>
+              <p className="mt-2 text-xs font-semibold text-[var(--text-muted)]">
                 Submitted by {dispute.companyResponse.submittedBy} · {formatDateTime(dispute.companyResponse.submittedAt)}
               </p>
             </div>
           ) : (
-            <p className="text-sm text-[#6f7784] dark:text-white/55">
+            <p className="text-sm text-[var(--text-muted)] dark:text-white/55">
               {isResolved ? "Your company did not respond to this dispute." : "You haven't responded yet."}
             </p>
           )}
@@ -171,15 +170,15 @@ function DisputeContent({ dispute }: { dispute: DisputeDetail }) {
             </Detail>
             <Detail label="Resolved">{formatDateTime(dispute.resolution.resolvedAt)}</Detail>
           </dl>
-          <p className="mt-4 text-sm text-[#343a45] dark:text-white/80">{dispute.resolution.summary}</p>
-          <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#6f7784] dark:text-white/55">
+          <p className="mt-4 text-sm text-[var(--text-muted)] dark:text-white/80">{dispute.resolution.summary}</p>
+          <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)] dark:text-white/55">
             <Lock className="size-3.5" aria-hidden="true" />
             This dispute is resolved and read-only. Contact support if you believe the outcome is wrong.
           </p>
         </SectionCard>
       ) : !canRespond ? (
         <SectionCard title="Respond to this dispute">
-          <p className="flex items-center gap-2 text-sm text-[#6f7784] dark:text-white/55">
+          <p className="flex items-center gap-2 text-sm text-[var(--text-muted)] dark:text-white/55">
             <Lock className="size-4" aria-hidden="true" />
             Only company admins can respond to disputes.
           </p>
@@ -203,10 +202,10 @@ export function DisputeDetailPage({ disputeId }: { disputeId: string }) {
   const status = (query.error as { status?: number } | null)?.status;
 
   return (
-    <DashboardShell>
+    <DashboardShell allowAuthenticatedUser>
       <Link
         href="/disputes"
-        className="mb-6 inline-flex items-center gap-2 rounded text-sm font-extrabold text-[#6f7784] transition hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white/60"
+        className="mb-6 inline-flex items-center gap-2 rounded text-sm font-extrabold text-[var(--text-muted)] transition hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white/60"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Back to disputes
@@ -214,10 +213,9 @@ export function DisputeDetailPage({ disputeId }: { disputeId: string }) {
 
       <div className="mb-8 flex flex-wrap items-center gap-3">
         <h1 className="text-3xl font-extrabold tracking-tight text-brand-dark dark:text-white md:text-[34px]">
-          Dispute {query.data?.reference ?? ""}
+          {query.data?.category ? `Dispute · ${query.data.category}` : "Dispute details"}
         </h1>
         {query.data ? <StatusBadge status={query.data.status} /> : null}
-        <SampleDataBadge />
       </div>
 
       {query.isLoading ? (

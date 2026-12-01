@@ -61,7 +61,7 @@ export function NotificationItem({ notification, onMarkAsRead, isMarking = false
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 id={titleId} className="text-[13px] font-extrabold leading-5 text-[#252932] dark:text-white">
+          <h2 id={titleId} className="text-[13px] font-extrabold leading-5 text-[var(--text-muted)] dark:text-white">
             {notification.title || eventLabel}
           </h2>
           <span className="rounded-full bg-[#f4f5f7] px-2 py-0.5 text-[10px] font-bold text-[#687386] dark:bg-white/10 dark:text-white/70">
@@ -72,7 +72,7 @@ export function NotificationItem({ notification, onMarkAsRead, isMarking = false
               "rounded-full px-2 py-0.5 text-[10px] font-extrabold",
               notification.isRead
                 ? "text-[#8f96a3]"
-                : "bg-brand-red text-white",
+                : "bg-[#D61A1C] text-white",
             )}
           >
             {notification.isRead ? "Read" : "Unread"}
@@ -82,7 +82,7 @@ export function NotificationItem({ notification, onMarkAsRead, isMarking = false
         {notification.message ? (
           <p
             className={cn(
-              "mt-0.5 text-[12px] font-medium leading-5 text-[#3e4651] dark:text-white/70",
+              "mt-0.5 text-[12px] font-medium leading-5 text-[var(--text-muted)] dark:text-white/70",
               !isExpanded && isLongMessage && "line-clamp-2",
             )}
           >
@@ -102,7 +102,7 @@ export function NotificationItem({ notification, onMarkAsRead, isMarking = false
           </button>
         ) : null}
 
-        <p className="mt-1 text-[10px] font-bold text-[#9aa1ac]">
+        <p className="mt-1 text-[10px] font-bold text-[var(--text-muted)]">
           <time dateTime={notification.createdAt}>{formatDateTime(notification.createdAt)}</time>
         </p>
 
@@ -127,7 +127,7 @@ export function NotificationItem({ notification, onMarkAsRead, isMarking = false
                 onClick={() => onMarkAsRead(notification.id)}
                 disabled={isMarking}
                 aria-label={`Mark as read: ${notification.title || eventLabel}`}
-                className={cn(actionClassName, "border border-[#e5e8ee] text-[#4b535f] hover:border-brand-red hover:text-brand-red disabled:opacity-60 dark:border-white/10 dark:text-white/80")}
+                className={cn(actionClassName, "border border-[var(--border-muted)] text-[var(--text-muted)] hover:border-brand-red hover:text-brand-red disabled:opacity-60 dark:border-white/10 dark:text-white/80")}
               >
                 {isMarking ? (
                   <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />

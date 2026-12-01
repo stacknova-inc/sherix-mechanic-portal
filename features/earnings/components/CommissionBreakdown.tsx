@@ -41,14 +41,14 @@ export function CommissionBreakdown({ breakdown, currency }: CommissionBreakdown
       {rows.map((row) => (
         <div
           key={row.label}
-          className="flex items-baseline justify-between gap-4 border-b border-dashed border-[#e5e8ee] py-1.5 dark:border-white/10"
+          className="flex items-baseline justify-between gap-4 border-b border-dashed border-[var(--border-muted)] py-1.5 dark:border-white/10"
         >
-          <dt className="text-[#596170] dark:text-white/60">{row.label}</dt>
+          <dt className="text-[var(--text-muted)] dark:text-white/60">{row.label}</dt>
           <dd
             className={cn(
               "whitespace-nowrap text-right",
               row.emphasis ? "font-extrabold text-brand-dark dark:text-white" : "font-semibold",
-              row.deduction && "text-[#be123c] dark:text-red-300",
+              row.deduction && "text-brand-red dark:text-brand-red",
             )}
           >
             {row.value}

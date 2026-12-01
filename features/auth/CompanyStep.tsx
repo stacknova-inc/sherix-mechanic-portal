@@ -46,7 +46,7 @@ export function CompanyStep() {
         <h1 className="text-[22px] font-extrabold tracking-[-0.01em] text-brand-dark dark:text-white">
           Company Information
         </h1>
-        <p className="mt-2 text-[12px] font-medium text-[#8f96a3] dark:text-white/55">
+        <p className="mt-2 text-[12px] font-medium text-[var(--text-muted)] dark:text-white/55">
           Provide your business details to customize your administrative workspace.
         </p>
       </div>
@@ -101,11 +101,12 @@ export function CompanyStep() {
         />
       </div>
 
-      <div className="mt-7 border-t border-[#edf0f3] pt-5 dark:border-white/10">
-        <button type="submit" className="ml-auto flex h-[42px] w-[96px] items-center justify-center gap-2 rounded-[8px] bg-brand-red text-[12px] font-extrabold text-white shadow-[0_12px_22px_rgba(228,7,47,0.14)]">
+      <div className="mt-7 border-t border-[var(--border-muted)] pt-5 dark:border-white/10">
+        <button type="submit" className="ml-auto flex h-[42px] w-[96px] items-center justify-center gap-2 rounded-[8px] bg-brand-dark text-[12px] font-extrabold text-white shadow-card hover:bg-black">
           Next <span className="text-[16px] leading-none">&rsaquo;</span>
         </button>
       </div>
     </form>
   );
 }
+
