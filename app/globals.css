@@ -29,62 +29,69 @@ select {
 
 @layer base {
   :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --brand-red: #D10A0A;
+    --text-muted: #737373;
+    --surface-subtle: #F5F5F5;
+    --border-muted: #E7E7E7;
+    --background: #F7F7F7;
+    --foreground: #171717;
+    --card: #FFFFFF;
+    --card-foreground: #171717;
 
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
+    --popover: #FFFFFF;
+    --popover-foreground: #000000;
 
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
+    --primary: #111111;
+    --primary-foreground: #FFFFFF;
 
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
+    --secondary: #F2F2F2;
+    --secondary-foreground: #171717;
 
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
+    --muted: #F2F2F2;
+    --muted-foreground: #737373;
 
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --accent: #FCE9E9;
+    --accent-foreground: #B00000;
 
-    --destructive: oklch(0.577 0.245 27.325);
+    --destructive: #D10A0A;
 
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --border: #E7E7E7;
+    --input: #D8D8D8;
+    --ring: #D10A0A;
 
     --radius: 0.625rem;
   }
 
   .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
+    --text-muted: rgb(255 255 255 / 0.64);
+    --surface-subtle: rgb(255 255 255 / 0.05);
+    --border-muted: rgb(255 255 255 / 0.14);
+    --background: #000000;
+    --foreground: #FFFFFF;
 
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
+    --card: #000000;
+    --card-foreground: #FFFFFF;
 
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
+    --popover: #000000;
+    --popover-foreground: #FFFFFF;
 
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
+    --primary: #FFFFFF;
+    --primary-foreground: #111111;
 
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
+    --secondary: rgb(255 255 255 / 0.08);
+    --secondary-foreground: #FFFFFF;
 
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
+    --muted: rgb(255 255 255 / 0.08);
+    --muted-foreground: rgb(255 255 255 / 0.64);
 
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --accent: rgb(209 10 10 / 0.14);
+    --accent-foreground: #D10A0A;
 
-    --destructive: oklch(0.704 0.191 22.216);
+    --destructive: #D10A0A;
 
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
+    --border: rgb(255 255 255 / 0.14);
+    --input: rgb(255 255 255 / 0.18);
+    --ring: #D10A0A;
   }
 
   body {
@@ -97,12 +104,32 @@ select {
 }
 
 @layer components {
+  .dashboard-table-shell {
+    @apply overflow-hidden rounded-2xl border border-[var(--border-muted)] bg-white dark:border-white/10 dark:bg-black;
+  }
+
+  .dashboard-data-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .dashboard-data-table thead tr {
+    @apply bg-white text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] dark:bg-white/5 dark:text-white/60;
+  }
+
+  .dashboard-data-table tbody tr {
+    @apply border-t border-[var(--border-muted)] transition-colors hover:bg-white dark:border-white/10 dark:hover:bg-white/5;
+  }
+
+  .dashboard-filter-panel {
+    @apply rounded-2xl border border-[var(--border-muted)] bg-white p-5 dark:border-white/10 dark:bg-black sm:p-6;
+  }
+
   .auth-input {
-    @apply h-[40px] w-full rounded-[8px] border border-[#dfe3e9] bg-white pl-9 pr-3 text-[12px] font-medium text-brand-dark outline-none transition placeholder:text-[#9ba3ae] focus:border-brand-red focus:ring-4 focus:ring-red-50 dark:border-white/10 dark:bg-[#202329] dark:text-white dark:placeholder:text-white/35 dark:focus:ring-red-950/30;
+    @apply h-[40px] w-full rounded-[8px] border border-[var(--border-muted)] bg-white pl-9 pr-3 text-[12px] font-medium text-brand-dark outline-none transition placeholder:text-[var(--text-muted)] focus:border-brand-red focus:ring-4 focus:ring-brand-red/35 dark:border-white/10 dark:bg-black dark:text-white dark:placeholder:text-white/35 dark:focus:ring-brand-red/35;
   }
 
   .auth-label {
-    @apply mb-1.5 block text-[11px] font-semibold leading-none text-[#333842] dark:text-white/80;
+    @apply mb-1.5 block text-[11px] font-semibold leading-none text-[var(--text-muted)] dark:text-white/80;
   }
 
   .auth-error {

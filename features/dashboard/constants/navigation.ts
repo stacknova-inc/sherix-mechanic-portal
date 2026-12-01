@@ -1,7 +1,6 @@
 import {
   BarChart3,
   Bell,
-  HelpCircle,
   LayoutDashboard,
   ReceiptText,
   Scale,
@@ -21,7 +20,6 @@ export const DASHBOARD_NAV_ITEMS: DashboardNavItem[] = [
   { label: "Payouts", href: "/earnings/payouts", icon: WalletCards },
   { label: "Disputes", href: "/disputes", icon: Scale },
   { label: "Notifications", href: "/notifications", icon: Bell },
-  { label: "Support", href: "/support", icon: HelpCircle },
   { label: "Settings", href: "/settings", icon: Settings },
 ];
 

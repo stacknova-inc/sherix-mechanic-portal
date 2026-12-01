@@ -32,7 +32,7 @@ function fileName(file: File | null | undefined, fallback: string) {
 
 function EditButton() {
   return (
-    <button className="flex h-9 items-center gap-2 rounded-lg border border-[#edf0f3] bg-white px-4 text-[12px] font-extrabold text-[#5f6672] transition hover:border-brand-red hover:text-brand-red dark:border-white/10 dark:bg-white/5 dark:text-white/70">
+    <button className="flex h-9 items-center gap-2 rounded-lg border border-[var(--border-muted)] bg-white px-4 text-[12px] font-extrabold text-[var(--text-muted)] transition hover:border-brand-red hover:text-brand-red dark:border-white/10 dark:bg-white/5 dark:text-white/70">
       Edit
       <UserRound className="size-3.5" />
     </button>
@@ -50,7 +50,7 @@ function DetailItem({
 }) {
   return (
     <div>
-      <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#9aa1ad]">
+      <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[var(--text-muted)]">
         {label}
       </p>
       <p className="flex min-h-5 items-center gap-2 text-[13px] font-extrabold leading-5 text-brand-dark dark:text-white">
@@ -69,7 +69,7 @@ function ProfileSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-[8px] border border-[#edf0f3] bg-white p-5 shadow-card dark:border-white/10 dark:bg-[#1b1d22] md:p-6">
+    <section className="rounded-[8px] border border-[var(--border-muted)] bg-white p-5 shadow-card dark:border-white/10 dark:bg-black md:p-6">
       <div className="mb-6 flex items-center justify-between gap-4">
         <h2 className="text-[15px] font-extrabold text-brand-dark dark:text-white">{title}</h2>
         <EditButton />
@@ -101,7 +101,7 @@ export function SettingsProfilePage() {
       />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="rounded-[8px] border border-[#edf0f3] bg-white p-3 shadow-card dark:border-white/10 dark:bg-[#1b1d22]">
+        <aside className="rounded-[8px] border border-[var(--border-muted)] bg-white p-3 shadow-card dark:border-white/10 dark:bg-black">
           <nav className="space-y-3">
             {settingsSections.map((section) => {
               const active = section === "My Profile";
@@ -112,8 +112,8 @@ export function SettingsProfilePage() {
                   className={cn(
                     "flex h-10 w-full items-center rounded-lg px-4 text-left text-[12px] font-extrabold transition",
                     active
-                      ? "bg-[#ffe8ee] text-brand-red"
-                      : "text-[#737b88] hover:bg-[#f7f8fa] hover:text-brand-dark dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white",
+                      ? "bg-white text-brand-red"
+                      : "text-[var(--text-muted)] hover:bg-white hover:text-brand-dark dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white",
                   )}
                 >
                   {section}
@@ -121,16 +121,16 @@ export function SettingsProfilePage() {
               );
             })}
           </nav>
-          <button className=" flex h-10 w-full items-center rounded-lg px-4 text-left text-[12px] font-extrabold text-brand-red transition hover:bg-[#fff4f6]">
+          <button className=" flex h-10 w-full items-center rounded-lg px-4 text-left text-[12px] font-extrabold text-brand-red transition hover:bg-white">
             Delete Account
           </button>
         </aside>
 
         <div className="space-y-5">
-          <section className="rounded-[8px] border border-[#edf0f3] bg-white p-5 shadow-card dark:border-white/10 dark:bg-[#1b1d22] md:p-6">
+          <section className="rounded-[8px] border border-[var(--border-muted)] bg-white p-5 shadow-card dark:border-white/10 dark:bg-black md:p-6">
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-4">
-                <div className="flex size-[76px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#e4072f,#f8c3cd)] text-[24px] font-extrabold text-white shadow-[0_14px_26px_rgba(228,7,47,0.18)]">
+                <div className="flex size-[76px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#FD3030,#FD3030)] text-[24px] font-extrabold text-white shadow-[0_14px_26px_rgba(253,48,48,0.18)]">
                   {fullName
                     .split(" ")
                     .map((part) => part[0])
@@ -140,10 +140,10 @@ export function SettingsProfilePage() {
                 </div>
                 <div>
                   <p className="text-[18px] font-extrabold text-brand-dark dark:text-white">{fullName}</p>
-                  <p className="mt-1 text-[12px] font-extrabold text-[#6f7784]">
+                  <p className="mt-1 text-[12px] font-extrabold text-[var(--text-muted)]">
                     {user?.role ?? "company_admin"}
                   </p>
-                  <p className="mt-1 text-[12px] font-medium text-[#8f96a3]">
+                  <p className="mt-1 text-[12px] font-medium text-[var(--text-muted)]">
                     Sherix Admin Workspace
                   </p>
                 </div>

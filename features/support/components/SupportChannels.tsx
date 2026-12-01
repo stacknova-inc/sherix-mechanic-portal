@@ -30,19 +30,19 @@ function ChannelCard({
   return (
     <section
       aria-label={title}
-      className="flex flex-col rounded-xl border border-[#eef0f3] bg-white p-5 shadow-card dark:border-white/10 dark:bg-[#1b1d22]"
+      className="flex flex-col rounded-xl border border-[var(--border-muted)] bg-white p-5 shadow-card dark:border-white/10 dark:bg-black"
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="flex size-9 items-center justify-center rounded-lg bg-[#ffe5ec] text-brand-red" aria-hidden="true">
+        <span className="flex size-9 items-center justify-center rounded-lg bg-white text-brand-red" aria-hidden="true">
           <Icon className="size-4" />
         </span>
         {isPlaceholder ? <SampleDataBadge /> : null}
       </div>
       <h2 className="mt-4 text-base font-extrabold text-brand-dark dark:text-white">{title}</h2>
-      <p className="mt-1 text-sm text-[#6f7784] dark:text-white/55">{description}</p>
+      <p className="mt-1 text-sm text-[var(--text-muted)] dark:text-white/55">{description}</p>
       <div className="mt-5">{children}</div>
       {isPlaceholder ? (
-        <p className="mt-3 text-xs text-[#8f96a3]">Placeholder shown until the official contact is configured.</p>
+        <p className="mt-3 text-xs text-[var(--text-muted)]">Placeholder shown until the official contact is configured.</p>
       ) : null}
     </section>
   );
@@ -50,14 +50,14 @@ function ChannelCard({
 
 function Unavailable({ children }: { children: React.ReactNode }) {
   return (
-    <p className="rounded-lg bg-[#f4f5f7] px-3 py-2 text-xs font-semibold text-[#596170] dark:bg-white/5 dark:text-white/60">
+    <p className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[var(--text-muted)] dark:bg-white/5 dark:text-white/60">
       {children}
     </p>
   );
 }
 
 const actionClassName =
-  "inline-flex h-10 max-w-full items-center truncate rounded-lg bg-brand-red px-4 text-sm font-extrabold text-white transition hover:bg-[#c90629] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2";
+  "inline-flex h-10 max-w-full items-center truncate rounded-lg bg-brand-dark px-4 text-sm font-extrabold text-white transition hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2";
 
 /** Phone and email contact options. */
 export function SupportChannels({
@@ -111,3 +111,4 @@ export function SupportChannels({
     </div>
   );
 }
+

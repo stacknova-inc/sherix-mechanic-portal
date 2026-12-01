@@ -52,32 +52,32 @@ export function ServiceSpecialtyDropdown({
         type="button"
         onClick={() => !disabled && setIsOpen((currentValue) => !currentValue)}
         disabled={disabled}
-        className="flex w-full items-center justify-between rounded-md border border-gray-300 bg-white px-3 py-2 text-left hover:border-gray-400 disabled:cursor-not-allowed disabled:bg-gray-100"
+        className="flex w-full items-center justify-between rounded-md border border-[var(--border-muted)] bg-white px-3 py-2 text-left hover:border-[var(--border-muted)] disabled:cursor-not-allowed disabled:bg-[var(--surface-subtle)]"
       >
-        <span className="text-sm text-gray-600">
+        <span className="text-sm text-[var(--text-muted)]">
           {selected.length === 0 ? "Select specialties..." : `${selected.length} selected`}
         </span>
         <ChevronDown
           size={16}
-          className={`text-gray-400 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`text-[var(--text-muted)] transition-transform ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
 
       {isOpen ? (
-        <div className="absolute left-0 right-0 top-full z-10 mt-1 rounded-md border border-gray-300 bg-white shadow-lg">
+        <div className="absolute left-0 right-0 top-full z-10 mt-1 rounded-md border border-[var(--border-muted)] bg-white shadow-lg">
           <div className="max-h-60 overflow-y-auto">
             {SERVICE_SPECIALTIES.map((specialty) => (
               <label
                 key={specialty}
-                className="flex cursor-pointer items-center px-4 py-2 hover:bg-gray-50"
+                className="flex cursor-pointer items-center px-4 py-2 hover:bg-[var(--surface-subtle)]"
               >
                 <input
                   type="checkbox"
                   checked={selected.includes(specialty)}
                   onChange={() => toggleSpecialty(specialty)}
-                  className="size-4 rounded border-gray-300 text-red-600 focus:ring-red-500"
+                  className="size-4 rounded border-[var(--border-muted)] text-brand-red focus:ring-brand-red/35"
                 />
-                <span className="ml-3 text-sm text-gray-700">{specialty}</span>
+                <span className="ml-3 text-sm text-[var(--text-muted)]">{specialty}</span>
               </label>
             ))}
           </div>
@@ -89,13 +89,13 @@ export function ServiceSpecialtyDropdown({
           {selected.map((specialty) => (
             <div
               key={specialty}
-              className="inline-flex items-center gap-2 rounded-full bg-red-100 px-3 py-1 text-sm text-red-700"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-red/10 px-3 py-1 text-sm text-brand-red"
             >
               {specialty}
               <button
                 type="button"
                 onClick={() => removeSpecialty(specialty)}
-                className="ml-1 hover:text-red-900"
+                className="ml-1 hover:text-brand-red"
               >
                 <X size={14} />
               </button>

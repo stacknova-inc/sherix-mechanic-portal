@@ -12,20 +12,20 @@ interface EmployeeStatCardProps {
 
 const toneClasses = {
   positive: {
-    icon: "group-hover:border-[#07a86d] group-hover:text-[#07a86d]",
-    trend: "bg-[#eafff4] text-[#07a86d]",
+    icon: "group-hover:border-[var(--border-muted)] group-hover:text-[var(--text-muted)]",
+    trend: "bg-white text-[var(--text-muted)]",
   },
   info: {
-    icon: "group-hover:border-blue-500 group-hover:text-blue-600",
-    trend: "bg-[#eaf2ff] text-blue-600",
+    icon: "group-hover:border-brand-red/25 group-hover:text-brand-red",
+    trend: "bg-white text-brand-red",
   },
   muted: {
-    icon: "group-hover:border-[#8f96a3] group-hover:text-[#687386]",
-    trend: "bg-[#f4f5f7] text-[#687386]",
+    icon: "group-hover:border-[var(--border-muted)] group-hover:text-[var(--text-muted)]",
+    trend: "bg-white text-[var(--text-muted)]",
   },
   danger: {
     icon: "group-hover:border-brand-red group-hover:text-brand-red",
-    trend: "bg-[#ffe8ed] text-brand-red",
+    trend: "bg-white text-brand-red",
   },
 };
 
@@ -37,14 +37,14 @@ export function EmployeeStatCard({
   tone,
 }: EmployeeStatCardProps) {
   return (
-    <section className="group rounded-xl border border-[#eef0f3] bg-white p-5 shadow-card transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_rgba(24,28,36,0.08)] dark:border-white/10 dark:bg-[#1b1d22]">
+    <section className="group rounded-xl border border-[var(--border-muted)] bg-white p-5 shadow-card transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-black">
       <div className="flex items-start justify-between gap-4">
         <p className="text-sm font-extrabold text-brand-dark dark:text-white">
           {title}
         </p>
         <span
           className={cn(
-            "flex size-8 items-center justify-center rounded-lg border border-[#eef0f3] text-[#8f96a3] transition dark:border-white/10",
+            "flex size-8 items-center justify-center rounded-lg border border-[var(--border-muted)] text-[var(--text-muted)] transition dark:border-white/10",
             toneClasses[tone].icon,
           )}
         >
@@ -56,7 +56,7 @@ export function EmployeeStatCard({
           {value}
         </p>
         <div className="text-right">
-          <p className="mt-1 text-[10px] font-semibold text-[#7a828f] dark:text-white/50">
+          <p className="mt-1 text-[10px] font-semibold text-[var(--text-muted)] dark:text-white/50">
             {helper}
           </p>
         </div>

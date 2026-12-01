@@ -84,11 +84,11 @@ export function OptionsMultiSelect({
         aria-describedby={describedBy}
         aria-invalid={hasError}
         className={cn(
-          "flex w-full items-center justify-between rounded-md border bg-white px-3 py-2 text-left hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:bg-gray-100 dark:bg-white/5 dark:hover:border-white/20 dark:disabled:bg-white/10",
-          hasError ? "border-red-400" : "border-gray-300 dark:border-white/10",
+          "flex w-full items-center justify-between rounded-md border bg-white px-3 py-2 text-left hover:border-[var(--border-muted)] focus:outline-none focus:ring-2 focus:ring-brand-red/35 disabled:cursor-not-allowed disabled:bg-[var(--surface-subtle)] dark:bg-white/5 dark:hover:border-white/20 dark:disabled:bg-white/10",
+          hasError ? "border-brand-red/25" : "border-[var(--border-muted)] dark:border-white/10",
         )}
       >
-        <span className="text-sm text-gray-600 dark:text-white/65">
+        <span className="text-sm text-[var(--text-muted)] dark:text-white/65">
           {isLoading
             ? `Loading ${noun}...`
             : selectedOptions.length === 0
@@ -96,9 +96,9 @@ export function OptionsMultiSelect({
               : `${selectedOptions.length} selected`}
         </span>
         {isLoading ? (
-          <Loader2 size={16} className="animate-spin text-gray-400" aria-hidden="true" />
+          <Loader2 size={16} className="animate-spin text-[var(--text-muted)]" aria-hidden="true" />
         ) : (
-          <ChevronDown size={16} className={cn("text-gray-400 transition-transform", isOpen && "rotate-180")} aria-hidden="true" />
+          <ChevronDown size={16} className={cn("text-[var(--text-muted)] transition-transform", isOpen && "rotate-180")} aria-hidden="true" />
         )}
       </button>
 
@@ -107,25 +107,25 @@ export function OptionsMultiSelect({
           id={listId}
           role="group"
           aria-labelledby={labelId}
-          className="absolute left-0 right-0 top-full z-20 mt-1 max-h-60 overflow-y-auto rounded-md border border-gray-300 bg-white py-1 shadow-lg dark:border-white/10 dark:bg-[#202329]"
+          className="absolute left-0 right-0 top-full z-20 mt-1 max-h-60 overflow-y-auto rounded-md border border-[var(--border-muted)] bg-white py-1 shadow-lg dark:border-white/10 dark:bg-black"
         >
           {isError ? (
-            <p className="px-4 py-3 text-sm text-red-600">Unable to load {noun}.</p>
+            <p className="px-4 py-3 text-sm text-brand-red">Unable to load {noun}.</p>
           ) : !isLoading && options.length === 0 ? (
-            <p className="px-4 py-3 text-sm text-gray-500">{emptyMessage}</p>
+            <p className="px-4 py-3 text-sm text-[var(--text-muted)]">{emptyMessage}</p>
           ) : (
             options.map((option) => (
               <label
                 key={option.id}
-                className="flex cursor-pointer items-center px-4 py-2 hover:bg-gray-50 dark:hover:bg-white/10"
+                className="flex cursor-pointer items-center px-4 py-2 hover:bg-[var(--surface-subtle)] dark:hover:bg-white/10"
               >
                 <input
                   type="checkbox"
                   checked={selectedIds.includes(option.id)}
                   onChange={() => toggle(option.id)}
-                  className="size-4 rounded border-gray-300 text-red-600 focus:ring-red-500"
+                  className="size-4 rounded border-[var(--border-muted)] text-brand-red focus:ring-brand-red/35"
                 />
-                <span className="ml-3 text-sm text-gray-700 dark:text-white/70">{option.name}</span>
+                <span className="ml-3 text-sm text-[var(--text-muted)] dark:text-white/70">{option.name}</span>
               </label>
             ))
           )}
@@ -137,7 +137,7 @@ export function OptionsMultiSelect({
           {selectedOptions.map((option) => (
             <li
               key={option.id}
-              className="inline-flex items-center gap-2 rounded-full bg-red-100 px-3 py-1 text-sm text-red-700"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-red/10 px-3 py-1 text-sm text-brand-red"
             >
               {option.name}
               <button
@@ -145,7 +145,7 @@ export function OptionsMultiSelect({
                 onClick={() => toggle(option.id)}
                 disabled={disabled}
                 aria-label={`Remove ${option.name}`}
-                className="rounded-full hover:text-red-900 focus:outline-none focus:ring-2 focus:ring-red-500"
+                className="rounded-full hover:text-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/35"
               >
                 <X size={14} aria-hidden="true" />
               </button>
