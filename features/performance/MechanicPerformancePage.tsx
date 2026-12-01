@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { EmptyState } from "@/features/dashboard/components/EmptyState";
+import { fieldClassName, fieldLabelClassName } from "@/features/dashboard/components/form-styles";
 import { PageHeader } from "@/features/dashboard/components/PageHeader";
 import { QueryErrorState } from "@/features/dashboard/components/QueryErrorState";
 import { DashboardShell } from "@/features/dashboard/layouts/DashboardShell";
@@ -30,9 +31,6 @@ import {
   COMPLETED_STATUS,
 } from "@/features/requests/utils/service-request-status";
 
-const fieldClassName =
-  "h-10 w-full rounded-xl border border-[#eef0f3] bg-white px-3 text-sm font-semibold text-brand-dark outline-none transition focus:border-brand-red focus:ring-4 focus:ring-red-50 dark:border-white/10 dark:bg-[#1b1d22] dark:text-white";
-
 function SummaryTile({
   title,
   value,
@@ -45,7 +43,7 @@ function SummaryTile({
   linkLabel?: string;
 }) {
   return (
-    <section className="rounded-xl border border-[#eef0f3] bg-white p-5 shadow-card dark:border-white/10 dark:bg-[#1b1d22]">
+    <section className="rounded-xl border border-[var(--border-muted)] bg-white p-5 shadow-card dark:border-white/10 dark:bg-black">
       <h2 className="text-sm font-extrabold text-brand-dark dark:text-white">{title}</h2>
       <p className="mt-6 text-2xl font-bold tracking-tight text-brand-dark dark:text-white">{value}</p>
       {href ? (
@@ -110,10 +108,10 @@ export function MechanicPerformancePage() {
         description="Service Request outcomes for mechanics assigned to your company."
       />
 
-      <fieldset className="mb-8 grid gap-3 sm:grid-cols-2 lg:max-w-[640px]">
+      <fieldset className="dashboard-filter-panel mb-8 grid gap-4 sm:grid-cols-2 lg:max-w-[680px]">
         <legend className="sr-only">Performance filters</legend>
         <div>
-          <label htmlFor="performance-period" className="mb-1.5 block text-[11px] font-extrabold uppercase text-[#8a929e]">
+          <label htmlFor="performance-period" className={fieldLabelClassName}>
             Period
           </label>
           <select
@@ -130,7 +128,7 @@ export function MechanicPerformancePage() {
           </select>
         </div>
         <div>
-          <label htmlFor="performance-mechanic" className="mb-1.5 block text-[11px] font-extrabold uppercase text-[#8a929e]">
+          <label htmlFor="performance-mechanic" className={fieldLabelClassName}>
             Mechanic
           </label>
           <select
@@ -153,7 +151,7 @@ export function MechanicPerformancePage() {
         <div role="status" className="grid gap-4 md:grid-cols-3">
           <span className="sr-only">Loading mechanic performance…</span>
           {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} aria-hidden="true" className="h-36 animate-pulse rounded-xl bg-[#f1f3f6] dark:bg-white/10" />
+            <div key={index} aria-hidden="true" className="h-36 animate-pulse rounded-xl bg-white dark:bg-white/10" />
           ))}
         </div>
       ) : requestsQuery.isError ? (
@@ -182,13 +180,13 @@ export function MechanicPerformancePage() {
 
           <section
             aria-labelledby="mechanic-breakdown-heading"
-            className="rounded-xl border border-[#eef0f3] bg-white shadow-card dark:border-white/10 dark:bg-[#1b1d22]"
+            className="dashboard-table-shell"
           >
-            <div className="border-b border-[#f0f2f5] px-5 py-4 dark:border-white/10">
+            <div className="border-b border-[var(--border-muted)] px-5 py-4 dark:border-white/10">
               <h2 id="mechanic-breakdown-heading" className="text-lg font-extrabold text-brand-dark dark:text-white">
                 Service Request outcomes by mechanic
               </h2>
-              <p className="text-xs font-semibold text-[#8f96a3]">{scopeDescription}</p>
+              <p className="text-xs font-semibold text-[var(--text-muted)]">{scopeDescription}</p>
             </div>
             {summary.rows.length ? (
               <MechanicPerformanceTable rows={summary.rows} scope={scope} periodLabel={periodLabel} />
@@ -201,7 +199,7 @@ export function MechanicPerformancePage() {
               </div>
             )}
             {summary.unassigned > 0 ? (
-              <p className="border-t border-[#f0f2f5] px-5 py-3 text-xs font-semibold text-[#6f7784] dark:border-white/10">
+              <p className="border-t border-[var(--border-muted)] px-5 py-3 text-xs font-semibold text-[var(--text-muted)] dark:border-white/10">
                 {summary.unassigned.toLocaleString()} Service Request{summary.unassigned === 1 ? "" : "s"} in this
                 period {summary.unassigned === 1 ? "has" : "have"} no assigned mechanic and{" "}
                 {summary.unassigned === 1 ? "is" : "are"} counted in the totals only.

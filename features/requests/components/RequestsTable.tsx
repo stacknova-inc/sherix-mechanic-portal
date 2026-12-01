@@ -61,7 +61,7 @@ function RequestActionsMenu({
         aria-haspopup="menu"
         aria-expanded={isOpen}
         onClick={onToggle}
-        className="rounded-md p-2 text-[#596170] hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white/70 dark:hover:bg-white/10"
+        className="rounded-md p-2 text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white/70 dark:hover:bg-white/10"
       >
         <MoreVertical className="size-4" aria-hidden="true" />
       </button>
@@ -69,13 +69,13 @@ function RequestActionsMenu({
         <div
           role="menu"
           aria-label={`Service Request ${request.reference} actions`}
-          className="absolute right-0 z-20 mt-1 w-44 rounded-lg border border-[#eef0f3] bg-white py-1 shadow-lg dark:border-white/10 dark:bg-[#202329]"
+          className="absolute right-0 z-20 mt-1 w-44 rounded-lg border border-[var(--border-muted)] bg-white py-1 shadow-lg dark:border-white/10 dark:bg-black"
         >
           <Link
             href={getServiceRequestHref(request)}
             role="menuitem"
             onClick={onClose}
-            className="flex items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-[#343a45] hover:bg-gray-50 dark:text-white/80 dark:hover:bg-white/5"
+            className="flex items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] dark:text-white/80 dark:hover:bg-white/5"
           >
             <Eye className="size-4" aria-hidden="true" />
             View Service Request
@@ -87,7 +87,7 @@ function RequestActionsMenu({
               onClose();
               onReassign(request);
             }}
-            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-[#343a45] hover:bg-gray-50 dark:text-white/80 dark:hover:bg-white/5"
+            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] dark:text-white/80 dark:hover:bg-white/5"
           >
             <UserRoundCog className="size-4" aria-hidden="true" />
             Reassign
@@ -120,7 +120,7 @@ function EmptyResults({
       <p className="text-base font-extrabold text-brand-dark dark:text-white">
         {hasAnyRequests ? "No Service Requests match these filters" : "No Service Requests yet"}
       </p>
-      <p className="mt-1 text-sm text-[#8f96a3]">
+      <p className="mt-1 text-sm text-[var(--text-muted)]">
         {hasAnyRequests
           ? "Try a different search term, status, mechanic, or date range."
           : "Service Requests assigned to your company will appear here."}
@@ -129,7 +129,7 @@ function EmptyResults({
         <button
           type="button"
           onClick={onClearFilters}
-          className="mt-4 h-9 rounded-lg border border-[#eef0f3] px-4 text-xs font-extrabold text-[#4b535f] transition hover:border-brand-red hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:border-white/10 dark:text-white/80"
+          className="mt-4 h-9 rounded-lg border border-[var(--border-muted)] px-4 text-xs font-extrabold text-[var(--text-muted)] transition hover:border-brand-red hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:border-white/10 dark:text-white/80"
         >
           Clear search and filters
         </button>
@@ -159,16 +159,16 @@ export function RequestsTable({
     <section
       aria-labelledby="service-request-history-heading"
       aria-busy={isLoading}
-      className="rounded-xl border border-[#eef0f3] bg-white shadow-card dark:border-white/10 dark:bg-[#1b1d22]"
+      className="dashboard-table-shell"
     >
-      <div className="border-b border-[#f0f2f5] px-5 py-4 dark:border-white/10">
+      <div className="border-b border-[var(--border-muted)] px-6 py-5 dark:border-white/10">
         <h2
           id="service-request-history-heading"
-          className="text-lg font-extrabold text-brand-dark dark:text-white"
+          className="text-[17px] font-bold tracking-tight text-brand-dark dark:text-white"
         >
           Service Request history
         </h2>
-        <p className="text-xs font-semibold text-[#8f96a3]">
+        <p className="mt-1 text-[13px] font-medium text-[var(--text-muted)] dark:text-white/50">
           Amounts are the Service Request amount recorded by the backend, not company earnings.
         </p>
       </div>
@@ -179,7 +179,7 @@ export function RequestsTable({
           {Array.from({ length: 5 }).map((_, index) => (
             <div
               key={index}
-              className="h-12 animate-pulse rounded-lg bg-[#f1f3f6] dark:bg-white/10"
+              className="h-12 animate-pulse rounded-lg bg-white dark:bg-white/10"
               aria-hidden="true"
             />
           ))}
@@ -203,12 +203,12 @@ export function RequestsTable({
       {!isLoading && !error && requests.length > 0 ? (
         <>
           <div className="hidden overflow-x-auto lg:block">
-            <table className="w-full border-collapse text-left text-sm">
+            <table className="dashboard-data-table min-w-[1280px]">
               <caption className="sr-only">
                 Service Requests, page {page} of {totalPages}
               </caption>
               <thead>
-                <tr className="text-[11px] font-extrabold uppercase text-[#8a929e]">
+                <tr>
                   {columns.map((column) => (
                     <th key={column} scope="col" className="px-5 py-4">
                       {column}
@@ -220,21 +220,20 @@ export function RequestsTable({
                 {requests.map((request) => (
                   <tr
                     key={request.id}
-                    className="border-t border-[#f3f5f7] transition hover:bg-[#fbfcfd] dark:border-white/10 dark:hover:bg-white/[0.03]"
                   >
                     <th scope="row" className="px-5 py-4 font-semibold">
                       <ReferenceLink request={request} />
                     </th>
-                    <td className="px-5 py-4 text-[#343a45] dark:text-white/80">
+                    <td className="px-5 py-4 text-[var(--text-muted)] dark:text-white/80">
                       {request.customerName ?? notAvailable}
                     </td>
-                    <td className="px-5 py-4 text-[#596170] dark:text-white/65">
+                    <td className="px-5 py-4 text-[var(--text-muted)] dark:text-white/65">
                       {getMechanicLabel(request)}
                     </td>
-                    <td className="px-5 py-4 text-[#596170] dark:text-white/65">
+                    <td className="px-5 py-4 text-[var(--text-muted)] dark:text-white/65">
                       {request.serviceName ?? notAvailable}
                     </td>
-                    <td className="whitespace-nowrap px-5 py-4 text-[#596170] dark:text-white/65">
+                    <td className="whitespace-nowrap px-5 py-4 text-[var(--text-muted)] dark:text-white/65">
                       {formatDate(request.date)}
                     </td>
                     <td className="px-5 py-4">
@@ -243,7 +242,7 @@ export function RequestsTable({
                     <td className="px-5 py-4">
                       <StatusBadge status={request.paymentStatus} srLabel="Payment status" />
                     </td>
-                    <td className="whitespace-nowrap px-5 py-4 text-[#343a45] dark:text-white/80">
+                    <td className="whitespace-nowrap px-5 py-4 text-[var(--text-muted)] dark:text-white/80">
                       {formatMoney(request.amount, request.currency)}
                     </td>
                     <td className="whitespace-nowrap px-5 py-4 text-right">
@@ -265,7 +264,7 @@ export function RequestsTable({
             {requests.map((request) => (
               <li
                 key={request.id}
-                className="rounded-xl border border-[#eef0f3] bg-white p-4 shadow-card dark:border-white/10 dark:bg-white/[0.03]"
+                className="rounded-2xl border border-[var(--border-muted)] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]"
               >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -289,12 +288,12 @@ export function RequestsTable({
                     ["Amount", formatMoney(request.amount, request.currency)],
                   ].map(([term, value]) => (
                     <div key={term}>
-                      <dt className="font-extrabold text-[#8f96a3]">{term}</dt>
-                      <dd className="mt-1 break-words text-[#343a45] dark:text-white/75">{value}</dd>
+                      <dt className="font-extrabold text-[var(--text-muted)]">{term}</dt>
+                      <dd className="mt-1 break-words text-[var(--text-muted)] dark:text-white/75">{value}</dd>
                     </div>
                   ))}
                   <div>
-                    <dt className="font-extrabold text-[#8f96a3]">Payment</dt>
+                    <dt className="font-extrabold text-[var(--text-muted)]">Payment</dt>
                     <dd className="mt-1">
                       <StatusBadge status={request.paymentStatus} />
                     </dd>

@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { DashboardShell } from "@/features/dashboard/layouts/DashboardShell";
-import { ServiceRequestStatsRow } from "@/features/requests/components/ServiceRequestStatsRow";
 import { RequestsHeader } from "@/features/requests/components/RequestsHeader";
 import { RequestsTable } from "@/features/requests/components/RequestsTable";
 import { ReassignServiceRequestDialog } from "@/features/requests/components/ReassignServiceRequestDialog";
@@ -120,8 +119,6 @@ export function RequestsManagementPage() {
       />
 
       <div className="space-y-7">
-        <ServiceRequestStatsRow filters={filters} />
-
         <RequestsTable
           requests={requests}
           isLoading={requestsQuery.isLoading}

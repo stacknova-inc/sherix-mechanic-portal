@@ -32,7 +32,7 @@ function ExpandButton({
       aria-expanded={expanded}
       aria-controls={controls}
       aria-label={`${expanded ? "Hide" : "Show"} commission breakdown for ${transaction.transaction}`}
-      className="flex size-8 items-center justify-center rounded-lg text-[#6f7784] transition hover:bg-[#f7f8fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:hover:bg-white/10"
+      className="flex size-8 items-center justify-center rounded-lg text-[var(--text-muted)] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:hover:bg-white/10"
     >
       <ChevronDown className={cn("size-4 transition", expanded && "rotate-180")} aria-hidden="true" />
     </button>
@@ -72,10 +72,10 @@ export function TransactionsSection() {
       ) : (
         <div className={cn(query.isPlaceholderData && "opacity-60")} aria-busy={query.isFetching}>
           <div className="hidden overflow-x-auto lg:block">
-            <table className="w-full border-collapse text-left text-sm">
+            <table className="dashboard-data-table">
               <caption className="sr-only">Transactions, page {pagination?.page} of {pagination?.pages}</caption>
               <thead>
-                <tr className="text-[11px] font-extrabold uppercase text-[#8a929e]">
+                <tr>
                   <th scope="col" className="w-12 px-5 py-4"><span className="sr-only">Breakdown</span></th>
                   <th scope="col" className="px-3 py-4">Transaction</th>
                   <th scope="col" className="px-3 py-4">Service Request</th>
@@ -92,20 +92,20 @@ export function TransactionsSection() {
 
                   return (
                     <Fragment key={transaction.id}>
-                      <tr className="border-t border-[#f3f5f7] dark:border-white/10">
+                      <tr>
                         <td className="px-5 py-3">
                           <ExpandButton transaction={transaction} expanded={expanded} controls={detailId} onToggle={() => toggle(transaction.id)} />
                         </td>
                         <th scope="row" className="px-3 py-3 text-left">
                           <span className="block font-extrabold text-brand-dark dark:text-white">{transaction.transaction}</span>
-                          <span className="block text-xs font-semibold text-[#8f96a3]">{transaction.transactionId}</span>
-                          <span className="block text-xs font-semibold text-[#8f96a3]">{transaction.formattedDate}</span>
+                          <span className="block text-xs font-semibold text-[var(--text-muted)]">{transaction.transactionId}</span>
+                          <span className="block text-xs font-semibold text-[var(--text-muted)]">{transaction.formattedDate}</span>
                         </th>
                         <td className="px-3 py-3">
-                          <span className="block font-semibold text-[#343a45] dark:text-white/80">{transaction.serviceRequest.code}</span>
-                          <span className="block text-xs text-[#8f96a3]">{transaction.serviceRequest.title}</span>
+                          <span className="block font-semibold text-[var(--text-muted)] dark:text-white/80">{transaction.serviceRequest.code}</span>
+                          <span className="block text-xs text-[var(--text-muted)]">{transaction.serviceRequest.title}</span>
                         </td>
-                        <td className="px-3 py-3 text-[#596170] dark:text-white/65">{transaction.mechanic.name}</td>
+                        <td className="px-3 py-3 text-[var(--text-muted)] dark:text-white/65">{transaction.mechanic.name}</td>
                         <td className="px-3 py-3"><StatusBadge status={transaction.status} /></td>
                         <td className="whitespace-nowrap px-3 py-3 text-right font-semibold">
                           {transaction.formattedGross}
@@ -115,9 +115,9 @@ export function TransactionsSection() {
                         </td>
                       </tr>
                       {expanded ? (
-                        <tr id={detailId} className="bg-[#fbfcfd] dark:bg-white/[0.02]">
+                        <tr id={detailId} className="bg-white dark:bg-white/[0.02]">
                           <td colSpan={7} className="px-5 py-4">
-                            <p className="mb-3 text-xs font-semibold text-[#6f7784] dark:text-white/55">
+                            <p className="mb-3 text-xs font-semibold text-[var(--text-muted)] dark:text-white/55">
                               {transaction.breakdown.headline}
                             </p>
                             <CommissionBreakdown breakdown={transaction.breakdown} />
@@ -137,22 +137,22 @@ export function TransactionsSection() {
               const detailId = `transaction-breakdown-mobile-${transaction.id}`;
 
               return (
-                <li key={transaction.id} className="rounded-xl border border-[#eef0f3] p-4 dark:border-white/10">
+                <li key={transaction.id} className="rounded-xl border border-[var(--border-muted)] p-4 dark:border-white/10">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="font-extrabold text-brand-dark dark:text-white">{transaction.transaction}</p>
-                      <p className="text-xs font-semibold text-[#8f96a3]">{transaction.transactionId}</p>
-                      <p className="text-xs text-[#8f96a3]">{transaction.formattedDate}</p>
+                      <p className="text-xs font-semibold text-[var(--text-muted)]">{transaction.transactionId}</p>
+                      <p className="text-xs text-[var(--text-muted)]">{transaction.formattedDate}</p>
                     </div>
                     <StatusBadge status={transaction.status} />
                   </div>
                   <dl className="mt-3 grid grid-cols-2 gap-3 text-xs">
-                    <div><dt className="font-extrabold text-[#8f96a3]">Service Request</dt><dd className="mt-1">{transaction.serviceRequest.code}</dd></div>
-                    <div><dt className="font-extrabold text-[#8f96a3]">Mechanic</dt><dd className="mt-1">{transaction.mechanic.name}</dd></div>
-                    <div><dt className="font-extrabold text-[#8f96a3]">Gross</dt><dd className="mt-1">{transaction.formattedGross}</dd></div>
-                    <div><dt className="font-extrabold text-[#8f96a3]">Company share</dt><dd className="mt-1 font-extrabold">{transaction.formattedCompanyShare}</dd></div>
+                    <div><dt className="font-extrabold text-[var(--text-muted)]">Service Request</dt><dd className="mt-1">{transaction.serviceRequest.code}</dd></div>
+                    <div><dt className="font-extrabold text-[var(--text-muted)]">Mechanic</dt><dd className="mt-1">{transaction.mechanic.name}</dd></div>
+                    <div><dt className="font-extrabold text-[var(--text-muted)]">Gross</dt><dd className="mt-1">{transaction.formattedGross}</dd></div>
+                    <div><dt className="font-extrabold text-[var(--text-muted)]">Company share</dt><dd className="mt-1 font-extrabold">{transaction.formattedCompanyShare}</dd></div>
                   </dl>
-                  <div className="mt-3 flex items-center gap-2 text-xs font-extrabold text-[#6f7784]">
+                  <div className="mt-3 flex items-center gap-2 text-xs font-extrabold text-[var(--text-muted)]">
                     <ExpandButton transaction={transaction} expanded={expanded} controls={detailId} onToggle={() => toggle(transaction.id)} />
                     Commission breakdown
                   </div>

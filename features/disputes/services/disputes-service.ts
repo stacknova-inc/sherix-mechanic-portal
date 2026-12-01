@@ -1,4 +1,4 @@
-import { sampleDisputes } from "@/features/disputes/mocks/disputes-sample";
+import { apiClient } from "@/services/http-client";
 import type {
   DisputeDetail,
   DisputeListParams,
@@ -6,182 +6,194 @@ import type {
   DisputeStatusCounts,
   DisputeSummary,
 } from "@/features/disputes/types";
-import { mockRequest, paginateMock } from "@/mocks/mock-request";
 
-function toSummary(dispute: DisputeDetail): DisputeSummary {
+// The company id is the Sherix company scope supplied for this portal.
+export const DISPUTES_COMPANY_ID = "6ada3682aca41d7136bba831";
+const COMPANY_DISPUTES_LIST_PATH = "/disputes/company/";
+const COMPANY_DISPUTES_VIEW_PATH = `/disputes/company/${DISPUTES_COMPANY_ID}`;
+
+type RecordValue = Record<string, any>;
+type PageResult<T> = {
+  data: T[];
+  pagination: { total: number; page: number; limit: number; pages: number };
+  counts: DisputeStatusCounts;
+};
+
+function asRecord(value: unknown): RecordValue {
+  return value && typeof value === "object" ? (value as RecordValue) : {};
+}
+
+function unwrap(value: unknown): unknown {
+  let current = value;
+  for (let depth = 0; depth < 3; depth += 1) {
+    const record = asRecord(current);
+    if (record.data === undefined) break;
+    current = record.data;
+  }
+  return current;
+}
+
+function statusOf(value: unknown): DisputeSummary["status"] {
+  const status = String(value ?? "open").toLowerCase().replace(/[ -]/g, "_");
+  if (["resolved", "closed", "settled"].includes(status)) return "resolved";
+  if (["under_review", "in_review", "reviewing", "investigating"].includes(status)) return "under_review";
+  return "open";
+}
+
+function mapSummary(value: unknown): DisputeSummary {
+  const item = asRecord(value);
+  const request = asRecord(item.serviceRequest ?? item.service_request ?? item.service ?? item.request);
+  const mechanic = asRecord(item.mechanic ?? item.assignedMechanic);
+  const id = String(item.id ?? item._id ?? item.disputeId ?? "");
   return {
-    id: dispute.id,
-    reference: dispute.reference,
-    status: dispute.status,
-    category: dispute.category,
+    id,
+    reference: String(item.reference ?? item.disputeReference ?? item.disputeNumber ?? "Dispute"),
+    status: statusOf(item.status ?? item.disputeStatus),
+    category: String(item.category ?? item.reason ?? item.issue ?? item.title ?? "Service dispute"),
     serviceRequest: {
-      id: dispute.serviceRequest.id,
-      reference: dispute.serviceRequest.reference,
-      serviceName: dispute.serviceRequest.serviceName,
+      id: String(request.id ?? request._id ?? request.serviceRequestId ?? ""),
+      reference: String(request.reference ?? request.requestNumber ?? request.serviceRequestNumber ?? "—"),
+      serviceName: String(request.serviceName ?? request.name ?? request.service ?? "Service request"),
     },
-    customerName: dispute.customerName,
-    mechanic: dispute.mechanic,
-    amountInDispute: dispute.amountInDispute,
-    currency: dispute.currency,
-    openedAt: dispute.openedAt,
-    updatedAt: dispute.updatedAt,
-    responseDueAt: dispute.responseDueAt,
+    customerName: String(item.customerName ?? asRecord(item.customer).name ?? "Customer"),
+    mechanic: { id: String(mechanic.id ?? mechanic._id ?? ""), name: String(mechanic.name ?? mechanic.fullName ?? item.mechanicName ?? "—") },
+    amountInDispute: Number(item.amountInDispute ?? item.disputedAmount ?? item.amount ?? 0),
+    currency: String(item.currency ?? "USD"),
+    openedAt: String(item.openedAt ?? item.createdAt ?? new Date(0).toISOString()),
+    updatedAt: String(item.updatedAt ?? item.modifiedAt ?? item.createdAt ?? new Date(0).toISOString()),
+    responseDueAt: item.responseDueAt ?? item.responseDeadline ?? null,
   };
 }
 
-function matchesSearch(dispute: DisputeDetail, search: string) {
-  const query = search.trim().toLowerCase();
-  return (
-    !query ||
-    [dispute.reference, dispute.serviceRequest.reference, dispute.customerName, dispute.mechanic.name, dispute.category]
-      .join(" ")
-      .toLowerCase()
-      .includes(query)
-  );
+function mapDetail(value: unknown): DisputeDetail {
+  const item = asRecord(value);
+  const summary = mapSummary(item);
+  const request = asRecord(item.serviceRequest ?? item.service_request ?? item.service ?? item.request);
+  const evidence = item.evidence ?? item.attachments ?? [];
+  const timeline = item.timeline ?? item.history ?? [];
+  const response = item.companyResponse ?? item.company_response ?? item.response ?? null;
+  const resolution = item.resolution ?? null;
+  const payment = String(item.paymentStatus ?? item.payment_status ?? "paid").toLowerCase();
+  const payout = String(item.payoutStatus ?? item.payout_status ?? "on_hold").toLowerCase();
+  return {
+    ...summary,
+    customerStatement: String(item.customerStatement ?? item.description ?? item.details ?? "No statement provided."),
+    serviceRequest: {
+      ...summary.serviceRequest,
+      date: String(request.date ?? request.serviceDate ?? request.createdAt ?? summary.openedAt),
+      amount: Number(request.amount ?? request.totalAmount ?? summary.amountInDispute),
+    },
+    paymentStatus: payment === "refunded" || payment === "partially_refunded" ? payment : "paid",
+    payoutStatus: payout === "released" || payout === "withheld" ? payout : "on_hold",
+    timeline: Array.isArray(timeline) ? timeline.map((event: unknown, index: number) => {
+      const row = asRecord(event);
+      const actor = String(row.actor ?? row.createdBy ?? "sherix").toLowerCase();
+      return {
+        id: String(row.id ?? row._id ?? `${summary.id}-event-${index}`),
+        type: row.type ?? "status_changed",
+        label: String(row.label ?? row.message ?? row.action ?? "Dispute updated"),
+        actor: ["customer", "company", "mechanic"].includes(actor) ? actor : "sherix",
+        at: String(row.at ?? row.createdAt ?? summary.updatedAt),
+        note: row.note ?? row.description ?? undefined,
+      };
+    }) : [],
+    evidence: Array.isArray(evidence) ? evidence.map((file: unknown, index: number) => {
+      const row = asRecord(file);
+      const uploadedBy = String(row.uploadedBy ?? row.actor ?? "customer").toLowerCase();
+      return {
+        id: String(row.id ?? row._id ?? `${summary.id}-evidence-${index}`),
+        fileName: String(row.fileName ?? row.name ?? row.filename ?? "Evidence file"),
+        mimeType: String(row.mimeType ?? row.type ?? "application/octet-stream"),
+        sizeBytes: Number(row.sizeBytes ?? row.size ?? 0),
+        uploadedBy: ["company", "mechanic", "sherix"].includes(uploadedBy) ? uploadedBy : "customer",
+        uploadedAt: String(row.uploadedAt ?? row.createdAt ?? summary.updatedAt),
+        downloadUrl: row.downloadUrl ?? row.url,
+      };
+    }) : [],
+    companyResponse: response ? {
+      message: String(response.message ?? response.text ?? ""),
+      submittedAt: String(response.submittedAt ?? response.createdAt ?? summary.updatedAt),
+      submittedBy: String(response.submittedBy ?? response.author ?? "Company"),
+    } : null,
+    resolution: resolution ? {
+      outcome: resolution.outcome ?? "dismissed",
+      summary: String(resolution.summary ?? resolution.reason ?? ""),
+      refundAmount: resolution.refundAmount == null ? null : Number(resolution.refundAmount),
+      resolvedAt: String(resolution.resolvedAt ?? resolution.createdAt ?? summary.updatedAt),
+    } : null,
+  } as DisputeDetail;
+}
+
+function listFrom(value: unknown): { rows: unknown[]; meta: RecordValue } {
+  const body = unwrap(value);
+  if (Array.isArray(body)) return { rows: body, meta: asRecord(value) };
+  const record = asRecord(body);
+  const rows = record.disputes ?? record.results ?? record.items ?? record.data ??
+    (record.dispute ? [record.dispute] : record.id || record._id ? [body] : []);
+  return { rows: Array.isArray(rows) ? rows : [], meta: { ...asRecord(value), ...record } };
+}
+
+export async function getDisputes(params: DisputeListParams = {}): Promise<PageResult<DisputeSummary>> {
+  const response = await apiClient.get<unknown>(COMPANY_DISPUTES_LIST_PATH);
+  const { rows, meta } = listFrom(response.data);
+  const mapped = rows.map(mapSummary);
+  const query = (params.search ?? "").trim().toLowerCase();
+  const filtered = mapped.filter((item) => (!params.status || item.status === params.status) &&
+    (!query || `${item.reference} ${item.serviceRequest.reference} ${item.customerName} ${item.mechanic.name} ${item.category}`.toLowerCase().includes(query)));
+  const page = Math.max(1, params.page ?? 1);
+  const limit = Math.max(1, params.limit ?? 10);
+  const pagination = asRecord(meta.pagination);
+  const counts = asRecord(meta.counts ?? meta.statusCounts);
+  return {
+    data: filtered.slice((page - 1) * limit, page * limit),
+    pagination: {
+      total: Number(pagination.total ?? filtered.length),
+      page: Number(pagination.page ?? page),
+      limit: Number(pagination.limit ?? limit),
+      pages: Number(pagination.pages ?? Math.ceil(filtered.length / limit)),
+    },
+    counts: {
+      all: Number(counts.all ?? mapped.length),
+      open: Number(counts.open ?? mapped.filter((item) => item.status === "open").length),
+      under_review: Number(counts.under_review ?? mapped.filter((item) => item.status === "under_review").length),
+      resolved: Number(counts.resolved ?? mapped.filter((item) => item.status === "resolved").length),
+    },
+  };
 }
 
 export class DisputeNotFoundError extends Error {
   readonly status = 404;
-
-  constructor() {
-    super("This dispute was not found, or it isn't linked to your company.");
-  }
+  constructor() { super("This dispute was not found, or it isn't linked to your company."); }
 }
 
-/**
- * TODO: connect to backend — expected endpoint: GET /company/disputes
- * Query: status?: "open" | "under_review" | "resolved", search?: string (dispute ref, Service Request ref,
- *        customer, mechanic), page?: number, limit?: number
- * Response: {
- *   data: [{ id, reference, status, category, serviceRequest: { id, reference, serviceName },
- *            customerName, mechanic: { id, name }, amountInDispute, currency,
- *            openedAt, updatedAt, responseDueAt | null }],
- *   pagination: { total, page, limit, pages },
- *   counts: { all, open, under_review, resolved }     // unaffected by the status filter, for tabs
- * }
- * Sorted by most recently updated. Only disputes on Service Requests assigned to the company.
- */
-export async function getDisputes(
-  params: DisputeListParams = {},
-): Promise<ReturnType<typeof paginateMock<DisputeSummary>> & { counts: DisputeStatusCounts }> {
-  return mockRequest("disputes", () => {
-    const searched = sampleDisputes.filter((dispute) => matchesSearch(dispute, params.search ?? ""));
-    const filtered = searched
-      .filter((dispute) => !params.status || dispute.status === params.status)
-      .sort((first, second) => second.updatedAt.localeCompare(first.updatedAt))
-      .map(toSummary);
-
-    return {
-      ...paginateMock(filtered, params.page, params.limit),
-      counts: {
-        all: searched.length,
-        open: searched.filter((dispute) => dispute.status === "open").length,
-        under_review: searched.filter((dispute) => dispute.status === "under_review").length,
-        resolved: searched.filter((dispute) => dispute.status === "resolved").length,
-      },
-    };
-  });
-}
-
-/**
- * TODO: connect to backend — expected endpoint: GET /company/disputes/:id
- * Response: DisputeSummary fields plus {
- *   customerStatement,
- *   serviceRequest: { id, reference, serviceName, date, amount },
- *   paymentStatus: "paid" | "refunded" | "partially_refunded",
- *   payoutStatus: "on_hold" | "released" | "withheld",
- *   timeline: [{ id, type, label, actor: "customer" | "company" | "mechanic" | "sherix", at, note? }],
- *   evidence: [{ id, fileName, mimeType, sizeBytes, uploadedBy, uploadedAt }],   // no raw file URLs
- *   companyResponse: { message, submittedAt, submittedBy } | null,
- *   resolution: { outcome, summary, refundAmount | null, resolvedAt } | null
- * }
- * 404 when the dispute is not on a Service Request assigned to the company.
- */
 export async function getDispute(id: string): Promise<DisputeDetail> {
-  return mockRequest("disputes", () => {
-    const dispute = sampleDisputes.find((item) => item.id === id);
-    if (!dispute) {
-      throw new DisputeNotFoundError();
-    }
-    return dispute;
+  const response = await apiClient.get<unknown>(COMPANY_DISPUTES_VIEW_PATH);
+  const { rows } = listFrom(response.data);
+  const selected = rows.find((row) => {
+    const item = asRecord(row);
+    return String(item.id ?? item._id ?? item.disputeId ?? "") === id;
   });
+  if (!selected) throw new DisputeNotFoundError();
+  return mapDetail(selected);
 }
 
-export class DisputeClosedError extends Error {
-  readonly status = 409;
-
-  constructor() {
-    super("This dispute has been resolved and can no longer be changed.");
-  }
+export async function submitDisputeResponse(id: string, input: DisputeResponseInput, onProgress?: (percent: number) => void): Promise<DisputeDetail> {
+  const form = new FormData();
+  form.append("message", input.message.trim());
+  input.files.forEach((file) => form.append("evidence", file));
+  await apiClient.post(`/disputes/${encodeURIComponent(id)}/evidence`, form, {
+    headers: { "Content-Type": "multipart/form-data" },
+    onUploadProgress: (event) => {
+      if (event.total) onProgress?.(Math.round((event.loaded / event.total) * 100));
+    },
+  });
+  onProgress?.(100);
+  return getDispute(id);
 }
 
-/**
- * TODO: connect to backend — expected endpoint: POST /company/disputes/:id/responses
- * Body: multipart/form-data — message: string (20–2000 chars), evidence[]: File (0–5 files;
- *       JPG/PNG/WEBP/PDF; ≤ 10 MB each — limits to be confirmed by backend)
- * Use axios `onUploadProgress` to drive the progress bar (the `onProgress` callback below mirrors it).
- * Response: the updated DisputeDetail (same shape as GET /company/disputes/:id).
- * 409 when the dispute is resolved; 403 without dispute-response permission; 413/422 for invalid files.
- */
-export async function submitDisputeResponse(
-  id: string,
-  input: DisputeResponseInput,
-  onProgress?: (percent: number) => void,
-): Promise<DisputeDetail> {
-  // Simulated upload progress; the real call reports it via axios onUploadProgress.
-  const steps = process.env.NODE_ENV === "test" ? [100] : [8, 23, 41, 58, 74, 90, 100];
-  for (const percent of steps) {
-    await new Promise((resolve) => setTimeout(resolve, process.env.NODE_ENV === "test" ? 0 : 180));
-    onProgress?.(percent);
-  }
-
-  return mockRequest("disputes", () => {
-    const dispute = sampleDisputes.find((item) => item.id === id);
-    if (!dispute) {
-      throw new DisputeNotFoundError();
-    }
-    if (dispute.status === "resolved") {
-      throw new DisputeClosedError();
-    }
-
-    const now = new Date().toISOString();
-    dispute.companyResponse = { message: input.message.trim(), submittedAt: now, submittedBy: "You" };
-    input.files.forEach((file, index) => {
-      dispute.evidence.push({
-        id: `${id}-upload-${Date.now()}-${index}`,
-        fileName: file.name,
-        mimeType: file.type,
-        sizeBytes: file.size,
-        uploadedBy: "company",
-        uploadedAt: now,
-      });
-    });
-    dispute.timeline.push({
-      id: `${id}-response-${Date.now()}`,
-      type: "company_responded",
-      label: input.files.length
-        ? `Company responded with ${input.files.length} evidence file${input.files.length === 1 ? "" : "s"}`
-        : "Company responded",
-      actor: "company",
-      at: now,
-    });
-    if (dispute.status === "open") {
-      dispute.status = "under_review";
-      dispute.responseDueAt = null;
-    }
-    dispute.updatedAt = now;
-
-    return dispute;
-  }, 0);
-}
-
-/**
- * TODO: connect to backend — expected endpoint: GET /company/disputes/:id/evidence/:evidenceId/download
- * Response: { url: string, expiresAt: ISO datetime }  // short-lived, authorized, Content-Disposition: attachment
- * The UI opens the returned URL; it never renders evidence files inline from a permanent public URL.
- */
 export async function getEvidenceDownloadUrl(disputeId: string, evidenceId: string): Promise<{ url: string; expiresAt: string }> {
-  return mockRequest("disputes", () => {
-    throw new Error(`Sample evidence (${evidenceId}) can't be downloaded until the backend is connected.`);
-  });
+  const dispute = await getDispute(disputeId);
+  const evidence = dispute.evidence.find((file) => file.id === evidenceId);
+  if (!evidence?.downloadUrl) throw new Error("A secure download link is not available for this evidence.");
+  return { url: evidence.downloadUrl, expiresAt: "" };
 }

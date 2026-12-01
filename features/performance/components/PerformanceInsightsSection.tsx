@@ -18,10 +18,10 @@ interface PerformanceInsightsSectionProps {
 
 function MetricTile({ title, value, helper }: { title: string; value: string; helper: string }) {
   return (
-    <div className="rounded-xl border border-[#eef0f3] p-4 dark:border-white/10">
-      <p className="text-xs font-extrabold text-[#596170] dark:text-white/65">{title}</p>
+    <div className="rounded-xl border border-[var(--border-muted)] p-4 dark:border-white/10">
+      <p className="text-xs font-extrabold text-[var(--text-muted)] dark:text-white/65">{title}</p>
       <p className="mt-3 text-xl font-bold tracking-tight text-brand-dark dark:text-white">{value}</p>
-      <p className="mt-1 text-[11px] font-semibold text-[#8f96a3]">{helper}</p>
+      <p className="mt-1 text-[11px] font-semibold text-[var(--text-muted)]">{helper}</p>
     </div>
   );
 }
@@ -51,7 +51,7 @@ export function PerformanceInsightsSection({
         <div className={cn(query.isPlaceholderData && "opacity-60")} aria-busy={query.isFetching}>
           
 
-          <div className="border-t border-[#f0f2f5] p-5 dark:border-white/10">
+          <div className="border-t border-[var(--border-muted)] p-5 dark:border-white/10">
             <PerformanceTrendCharts
               trend={insights.trend}
               currency={insights.currency}

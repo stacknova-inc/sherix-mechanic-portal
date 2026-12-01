@@ -15,8 +15,8 @@ type Status = "verifying" | "success" | "error" | "idle";
 
 function VerificationCardFallback() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f6f7f8] px-5 py-10 dark:bg-[#121419]">
-      <section className="w-full max-w-[500px] rounded-xl border border-[#e6e9ee] bg-white p-7 shadow-auth dark:border-white/10 dark:bg-[#1b1d22] sm:p-10">
+    <main className="flex min-h-screen items-center justify-center bg-white px-5 py-10 dark:bg-black">
+      <section className="w-full max-w-[500px] rounded-xl border border-[var(--border-muted)] bg-white p-7 shadow-auth dark:border-white/10 dark:bg-black sm:p-10">
         <div className="flex items-center gap-2 text-brand-red">
           <ShieldCheck className="size-6" />
           <span className="font-extrabold">Sherix</span>
@@ -104,8 +104,8 @@ function EmailVerificationContent() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f6f7f8] px-5 py-10 dark:bg-[#121419]">
-      <section className="w-full max-w-[500px] rounded-xl border border-[#e6e9ee] bg-white p-7 shadow-auth dark:border-white/10 dark:bg-[#1b1d22] sm:p-10">
+    <main className="flex min-h-screen items-center justify-center bg-white px-5 py-10 dark:bg-black">
+      <section className="w-full max-w-[500px] rounded-xl border border-[var(--border-muted)] bg-white p-7 shadow-auth dark:border-white/10 dark:bg-black sm:p-10">
         <div className="flex items-center gap-2 text-brand-red">
           <ShieldCheck className="size-6" />
           <span className="font-extrabold">Sherix</span>
@@ -115,7 +115,7 @@ function EmailVerificationContent() {
           <div className="mt-7 flex flex-col items-center py-6 text-center">
             <LoaderCircle className="size-10 animate-spin text-brand-red" />
             <h1 className="mt-5 text-2xl font-extrabold text-brand-dark dark:text-white">Verifying your email…</h1>
-            <p className="mt-3 text-sm leading-6 text-[#687386] dark:text-white/65">
+            <p className="mt-3 text-sm leading-6 text-[var(--text-muted)] dark:text-white/65">
               Please wait while we confirm your business email address.
             </p>
           </div>
@@ -123,13 +123,13 @@ function EmailVerificationContent() {
           <div className="mt-7 flex flex-col items-center py-6 text-center">
             <CheckCircle2 className="size-10 text-green-600" />
             <h1 className="mt-5 text-2xl font-extrabold text-brand-dark dark:text-white">Email verified</h1>
-            <p role="status" className="mt-3 text-sm leading-6 text-[#687386] dark:text-white/65">
+            <p role="status" className="mt-3 text-sm leading-6 text-[var(--text-muted)] dark:text-white/65">
               {notice}
             </p>
-            <p className="mt-1 text-xs text-[#9aa2ae]">Redirecting you to sign in…</p>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">Redirecting you to sign in…</p>
             <Link
               href="/sign-in"
-              className="mt-6 inline-flex h-11 items-center justify-center rounded-lg bg-brand-red px-6 font-bold text-white"
+              className="mt-6 inline-flex h-11 items-center justify-center rounded-lg bg-brand-dark px-6 font-bold text-white hover:bg-black"
             >
               Continue to sign in
             </Link>
@@ -137,7 +137,7 @@ function EmailVerificationContent() {
         ) : (
           <>
             <h1 className="mt-7 text-3xl font-extrabold text-brand-dark dark:text-white">Verify your email</h1>
-            <p className="mt-3 text-sm leading-6 text-[#687386] dark:text-white/65">
+            <p className="mt-3 text-sm leading-6 text-[var(--text-muted)] dark:text-white/65">
               {linkToken
                 ? "We couldn't verify that link automatically. You can try again below, or request a new verification email."
                 : "Use the verification link we sent" +
@@ -162,13 +162,13 @@ function EmailVerificationContent() {
                 <input
                   autoComplete="one-time-code"
                   autoFocus
-                  className="mt-2 h-11 w-full rounded-lg border border-[#d8dde5] bg-white px-3 text-base tracking-wide outline-none focus:border-brand-red focus:ring-4 focus:ring-red-100 dark:border-white/15 dark:bg-white/5 dark:text-white"
+                  className="mt-2 h-11 w-full rounded-lg border border-[var(--border-muted)] bg-white px-3 text-base tracking-wide outline-none focus:border-brand-red focus:ring-4 focus:ring-brand-red/35 dark:border-white/15 dark:bg-white/5 dark:text-white"
                   value={manualToken}
                   onChange={(event) => setManualToken(event.target.value)}
                   placeholder="Paste the token from your verification link"
                 />
               </label>
-              <button className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-red font-bold text-white disabled:opacity-60">
+              <button className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-dark font-bold text-white hover:bg-black disabled:opacity-60">
                 <CheckCircle2 className="size-4" /> Verify email
               </button>
             </form>
@@ -182,7 +182,7 @@ function EmailVerificationContent() {
                 {isResending ? <LoaderCircle className="size-4 animate-spin" /> : <RefreshCw className="size-4" />} Resend
                 verification
               </button>
-              <Link href="/sign-in" className="inline-flex items-center gap-2 font-semibold text-[#5f6876] dark:text-white/65">
+              <Link href="/sign-in" className="inline-flex items-center gap-2 font-semibold text-[var(--text-muted)] dark:text-white/65">
                 <Mail className="size-4" /> Return to sign in
               </Link>
             </div>
@@ -192,3 +192,4 @@ function EmailVerificationContent() {
     </main>
   );
 }
+
