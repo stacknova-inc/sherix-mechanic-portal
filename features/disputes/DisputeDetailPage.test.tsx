@@ -4,7 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/test/utils";
 
 const role = vi.hoisted(() => ({ current: "admin" as "admin" | "staff" }));
-const failNextSubmit = vi.hoisted(() => ({ current: false }));
+const api = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn() }));
+vi.mock("@/services/http-client", () => ({ apiClient: api }));
 
 vi.mock("@/store/auth-store", async (importOriginal) =>
   (await import("@/test/auth-store-mock")).createAuthStoreModule(await importOriginal()),
@@ -16,20 +17,6 @@ vi.mock("@/hooks/use-user-role", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/hooks/use-user-role")>()),
   useUserRole: () => role.current,
 }));
-vi.mock("@/features/disputes/services/disputes-service", async (importOriginal) => {
-  const original = await importOriginal<typeof import("@/features/disputes/services/disputes-service")>();
-  return {
-    ...original,
-    submitDisputeResponse: async (...args: Parameters<typeof original.submitDisputeResponse>) => {
-      if (failNextSubmit.current) {
-        failNextSubmit.current = false;
-        args[2]?.(40);
-        throw new Error("Network error while uploading.");
-      }
-      return original.submitDisputeResponse(...args);
-    },
-  };
-});
 
 import { sampleDisputes } from "@/features/disputes/mocks/disputes-sample";
 import { DisputeDetailPage } from "@/features/disputes/DisputeDetailPage";
@@ -45,7 +32,23 @@ beforeAll(() => {
 
 beforeEach(() => {
   role.current = "admin";
-  failNextSubmit.current = false;
+  const disputes = structuredClone(sampleDisputes);
+  api.get.mockReset().mockResolvedValue({ data: disputes });
+  api.post.mockReset().mockImplementation(async (path: string, form: FormData) => {
+    const dispute = disputes.find(({ id }) => path === `/disputes/${id}/evidence`);
+    if (!dispute) throw new Error(`Unexpected upload path: ${path}`);
+
+    const submittedAt = new Date().toISOString();
+    dispute.status = "under_review";
+    dispute.companyResponse = { message: String(form.get("message")), submittedAt, submittedBy: "Company admin" };
+    for (const file of form.getAll("evidence")) {
+      if (typeof file === "string") throw new Error("Expected an evidence file");
+      dispute.evidence.push({
+        id: file.name, fileName: file.name, mimeType: file.type, sizeBytes: file.size,
+        uploadedBy: "company", uploadedAt: submittedAt,
+      });
+    }
+  });
 });
 
 describe("DisputeDetailPage", () => {
@@ -53,7 +56,7 @@ describe("DisputeDetailPage", () => {
     const dispute = openDispute();
     renderWithProviders(<DisputeDetailPage disputeId={dispute.id} />);
 
-    expect(await screen.findByRole("heading", { name: `Dispute ${dispute.reference}` })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: `Dispute · ${dispute.category}` })).toBeInTheDocument();
     const parties = screen.getByRole("region", { name: "Service Request & parties" });
     expect(parties).toHaveTextContent(dispute.serviceRequest.reference);
     expect(parties).toHaveTextContent(dispute.customerName);
@@ -115,7 +118,10 @@ describe("DisputeDetailPage", () => {
   });
 
   it("keeps the draft after an upload failure and lets the user retry", async () => {
-    failNextSubmit.current = true;
+    api.post.mockImplementationOnce(async (_path, _form, config) => {
+      config.onUploadProgress({ loaded: 40, total: 100 });
+      throw new Error("Network error while uploading.");
+    });
     const dispute = sampleDisputes.filter((item) => item.status !== "resolved")[1];
     renderWithProviders(<DisputeDetailPage disputeId={dispute.id} />);
     const message = await screen.findByLabelText(/Your response|Additional information/);
