@@ -78,18 +78,18 @@ export function PayoutHistory() {
       ) : (
         <div aria-busy={query.isFetching} className={cn(query.isPlaceholderData && "opacity-60")}>
           <div className="hidden overflow-x-auto lg:block">
-            <table className="w-full border-collapse text-left text-sm">
+            <table className="dashboard-data-table">
               <caption className="sr-only">Payout history, page {pagination?.page} of {pagination?.pages}</caption>
-              <thead><tr className="text-[11px] font-extrabold uppercase text-[#8a929e]">
+              <thead><tr>
                 <th scope="col" className="px-5 py-4">Payout</th><th scope="col" className="px-3 py-4">Mechanic</th>
                 <th scope="col" className="px-3 py-4">Method</th><th scope="col" className="px-3 py-4">Requested</th>
                 <th scope="col" className="px-3 py-4">Completed</th><th scope="col" className="px-3 py-4">Status</th>
                 <th scope="col" className="px-5 py-4 text-right">Amount</th>
               </tr></thead>
               <tbody>{payouts.map((payout) => (
-                <tr key={payout.id} className="border-t border-[#f3f5f7] dark:border-white/10">
+                <tr key={payout.id}>
                   <th scope="row" className="px-5 py-4 text-left font-extrabold text-brand-dark dark:text-white">{payout.payout}
-                    <span className="mt-1 block max-w-56 text-xs font-semibold text-[#8f96a3]">{payout.payoutId}</span>
+                    <span className="mt-1 block max-w-56 text-xs font-semibold text-[var(--text-muted)]">{payout.payoutId}</span>
                   </th>
                   <td className="px-3 py-4">{payout.mechanic}</td><td className="px-3 py-4">{payout.method}</td>
                   <td className="px-3 py-4">{payout.requested}</td><td className="px-3 py-4">{payout.completed}</td>
@@ -101,10 +101,10 @@ export function PayoutHistory() {
           </div>
           <ul className="space-y-3 p-4 lg:hidden">
           {payouts.map((payout) => (
-            <li key={payout.id} className="rounded-xl border border-[#eef0f3] p-4 dark:border-white/10">
+            <li key={payout.id} className="rounded-xl border border-[var(--border-muted)] p-4 dark:border-white/10">
               <div className="min-w-0 flex-1">
                 <p className="font-extrabold text-brand-dark dark:text-white">{payout.payout} · {payout.mechanic}</p>
-                <p className="text-xs font-semibold text-[#8f96a3]">
+                <p className="text-xs font-semibold text-[var(--text-muted)]">
                   {payout.payoutId} · {payout.method} · requested {payout.requested}
                   {payout.completedAt ? ` · completed ${payout.completed}` : ""}
                 </p>

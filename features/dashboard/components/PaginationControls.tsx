@@ -11,7 +11,7 @@ interface PaginationControlsProps {
 }
 
 const buttonClassName =
-  "inline-flex h-8 items-center gap-1 rounded-lg px-3 transition hover:bg-[#f7f8fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-white/10";
+  "inline-flex h-8 items-center gap-1 rounded-lg px-3 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-white/10";
 
 export function PaginationControls({
   page,
@@ -24,7 +24,7 @@ export function PaginationControls({
   return (
     <nav
       aria-label={label}
-      className="flex flex-col gap-3 border-t border-[#f0f2f5] px-5 py-4 text-xs font-extrabold text-[#6f7784] dark:border-white/10 sm:flex-row sm:items-center"
+      className="flex flex-col gap-3 border-t border-[var(--border-muted)] px-5 py-4 text-xs font-extrabold text-[var(--text-muted)] dark:border-white/10 sm:flex-row sm:items-center"
     >
       <p className="mr-auto" aria-live="polite">
         Page {page} of {totalPages}

@@ -24,12 +24,12 @@ export function ServiceRequestExtrasSection({ request }: { request: CompanyServi
         ) : query.isError || !extras ? (
           <QueryErrorState error={query.error} subject="the timeline" onRetry={() => void query.refetch()} />
         ) : (
-          <ol className="relative space-y-4 border-l border-[#e5e8ee] pl-5 dark:border-white/10">
+          <ol className="relative space-y-4 border-l border-[var(--border-muted)] pl-5 dark:border-white/10">
             {extras.timeline.map((event) => (
               <li key={event.id} className="relative">
-                <span className="absolute -left-[25px] top-1.5 size-2.5 rounded-full bg-brand-red ring-4 ring-white dark:ring-[#1b1d22]" aria-hidden="true" />
+                <span className="absolute -left-[25px] top-1.5 size-2.5 rounded-full bg-brand-red ring-4 ring-white dark:ring-[var(--border-muted)]" aria-hidden="true" />
                 <p className="text-sm font-extrabold text-brand-dark dark:text-white">{event.label}</p>
-                <p className="text-xs font-semibold text-[#8f96a3]">
+                <p className="text-xs font-semibold text-[var(--text-muted)]">
                   <time dateTime={event.at}>{formatDateTime(event.at)}</time> · {event.actor}
                 </p>
               </li>
@@ -45,13 +45,13 @@ export function ServiceRequestExtrasSection({ request }: { request: CompanyServi
           <QueryErrorState error={query.error} subject="the earnings breakdown" onRetry={() => void query.refetch()} />
         ) : extras.financials ? (
           <div className="space-y-4">
-            <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#6f7784] dark:text-white/55">
+            <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--text-muted)] dark:text-white/55">
               Transaction {extras.financials.transactionReference} · Mechanic payout
               <StatusBadge status={extras.financials.payoutStatus} />
             </p>
             <CommissionBreakdown breakdown={extras.financials.breakdown} currency={extras.financials.currency} />
             {extras.dispute ? (
-              <p className="text-sm font-semibold text-[#9a6a00]">
+              <p className="text-sm font-semibold text-brand-red">
                 This Service Request has a dispute ({extras.dispute.status.replace("_", " ")}).{" "}
                 <Link href={`/disputes/${encodeURIComponent(extras.dispute.id)}`} className={textLinkClassName}>
                   View dispute
@@ -60,7 +60,7 @@ export function ServiceRequestExtrasSection({ request }: { request: CompanyServi
             ) : null}
           </div>
         ) : (
-          <p className="text-sm text-[#6f7784] dark:text-white/55">
+          <p className="text-sm text-[var(--text-muted)] dark:text-white/55">
             Earnings are recorded once the Service Request is completed and paid.
           </p>
         )}

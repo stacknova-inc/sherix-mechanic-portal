@@ -40,7 +40,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               key={item.id}
               className={cn(
                 "flex items-start gap-3 rounded-[10px] border bg-white p-4 text-[13px] font-semibold shadow-card",
-                item.type === "success" ? "border-green-100 text-green-700" : "border-red-100 text-brand-red"
+                item.type === "success" ? "border-green-100 text-green-700" : "border-red-100 text-[#D61A1C]"
               )}
             >
               <Icon className="mt-0.5 size-4 shrink-0" />

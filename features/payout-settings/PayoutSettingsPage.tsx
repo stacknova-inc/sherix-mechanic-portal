@@ -80,7 +80,7 @@ function PayoutSettingsEditor({ settings }: { settings: PayoutSettings }) {
   return (
     <SectionCard title="Payout settings" description="Step 1 of 2: set the settlement policy and revenue split.">
       {previewMutation.isError ? (
-        <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-brand-red dark:bg-red-500/10">
+        <p role="alert" className="mb-4 rounded-lg bg-brand-red/10 px-4 py-3 text-sm font-semibold text-brand-red dark:bg-brand-red">
           Couldn&apos;t preview the change: {getApiErrorMessage(previewMutation.error)}
         </p>
       ) : null}
@@ -111,7 +111,7 @@ export function PayoutSettingsPage() {
     <DashboardShell>
       <Link
         href="/earnings/payouts"
-        className="mb-6 inline-flex items-center gap-2 rounded text-sm font-extrabold text-[#6f7784] transition hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white/60"
+        className="mb-6 inline-flex items-center gap-2 rounded text-sm font-extrabold text-[var(--text-muted)] transition hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white/60"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Back to Payouts

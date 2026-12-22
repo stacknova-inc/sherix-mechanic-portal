@@ -3,7 +3,6 @@
 import { PageHeader } from "@/features/dashboard/components/PageHeader";
 import { DashboardShell } from "@/features/dashboard/layouts/DashboardShell";
 import { SupportChannels } from "@/features/support/components/SupportChannels";
-import { SupportChat } from "@/features/support/components/SupportChat";
 import {
   SUPPORT_EMAIL,
   SUPPORT_PHONE,
@@ -19,19 +18,14 @@ export default function SupportPage() {
     <DashboardShell>
       <PageHeader
         title="Support"
-        description="Get help from the Sherix team with your account, mechanics, payouts, or Service Requests."
+        description="Contact Sherix by email or phone for help with your account, mechanics, payouts, or Service Requests."
       />
-      <div className="grid gap-5 xl:grid-cols-[1fr_340px]">
-        <SupportChat />
-        <aside aria-label="Other ways to contact support">
-          <SupportChannels
-            email={email.value}
-            phone={phone.value}
-            emailIsPlaceholder={email.isPlaceholder}
-            phoneIsPlaceholder={phone.isPlaceholder}
-          />
-        </aside>
-      </div>
+      <SupportChannels
+        email={email.value}
+        phone={phone.value}
+        emailIsPlaceholder={email.isPlaceholder}
+        phoneIsPlaceholder={phone.isPlaceholder}
+      />
     </DashboardShell>
   );
 }

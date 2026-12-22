@@ -27,11 +27,11 @@ export function ConfirmEmployeeStatusModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-card dark:bg-[#1b1d22]">
-        <h2 className="text-lg font-bold text-gray-900 dark:text-white">
+      <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-card dark:bg-black">
+        <h2 className="text-lg font-bold text-[var(--text-muted)] dark:text-white">
           {isDelete ? "Delete employee?" : "Suspend employee?"}
         </h2>
-        <p className="mt-2 text-sm text-gray-600 dark:text-white/60">
+        <p className="mt-2 text-sm text-[var(--text-muted)] dark:text-white/60">
           {isDelete
             ? `${employee.fullName} will be removed from the employee roster.`
             : `${employee.fullName} will no longer be available for assignments.`}
@@ -42,7 +42,7 @@ export function ConfirmEmployeeStatusModal({
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className="rounded-md border border-gray-300 bg-white px-4 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 dark:border-white/10 dark:bg-transparent dark:text-white/70 dark:hover:bg-white/10"
+            className="rounded-md border border-[var(--border-muted)] bg-white px-4 py-1.5 text-sm font-medium text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] disabled:opacity-50 dark:border-white/10 dark:bg-transparent dark:text-white/70 dark:hover:bg-white/10"
           >
             Cancel
           </button>

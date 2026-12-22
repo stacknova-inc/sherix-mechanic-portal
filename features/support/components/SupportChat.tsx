@@ -22,7 +22,7 @@ function MessageBubble({
 }) {
   if (message.author === "system") {
     return (
-      <li className="mx-auto max-w-md text-center text-xs font-semibold text-[#8f96a3]">
+      <li className="mx-auto max-w-md text-center text-xs font-semibold text-[var(--text-muted)]">
         {message.body}
       </li>
     );
@@ -32,7 +32,7 @@ function MessageBubble({
 
   return (
     <li className={cn("flex flex-col", isOwn ? "items-end" : "items-start")}>
-      <p className="mb-1 text-[11px] font-extrabold text-[#8f96a3]">
+      <p className="mb-1 text-[11px] font-extrabold text-[var(--text-muted)]">
         {message.authorName}
         {message.sentAt ? (
           <>
@@ -46,7 +46,7 @@ function MessageBubble({
           "max-w-[85%] whitespace-pre-line break-words rounded-2xl px-4 py-2.5 text-sm sm:max-w-[70%]",
           isOwn
             ? "rounded-br-md bg-brand-red text-white"
-            : "rounded-bl-md bg-[#f4f5f7] text-brand-dark dark:bg-white/10 dark:text-white",
+            : "rounded-bl-md bg-white text-brand-dark dark:bg-white/10 dark:text-white",
         )}
       >
         {message.body}
@@ -114,7 +114,7 @@ export function SupportChat() {
             className="h-[420px] space-y-4 overflow-y-auto p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red"
           >
             {conversation.messages.length === 0 && visiblePending.length === 0 ? (
-              <li className="py-16 text-center text-sm text-[#8f96a3]">
+              <li className="py-16 text-center text-sm text-[var(--text-muted)]">
                 No messages yet. Describe your issue below and a support agent will reply here.
               </li>
             ) : null}
@@ -127,7 +127,7 @@ export function SupportChat() {
                 message={{ author: "company", authorName: "You", body: message.body, sentAt: "" }}
               >
                 {message.status === "sending" ? (
-                  <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-[#8f96a3]">
+                  <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)]">
                     <Loader2 className="size-3 animate-spin" aria-hidden="true" />
                     Sending…
                   </p>
@@ -138,7 +138,7 @@ export function SupportChat() {
                     <button type="button" onClick={() => retry(message.tempId)} className="rounded underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
                       Retry
                     </button>
-                    <button type="button" onClick={() => discard(message.tempId)} className="rounded text-[#6f7784] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+                    <button type="button" onClick={() => discard(message.tempId)} className="rounded text-[var(--text-muted)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
                       Discard
                     </button>
                   </p>
@@ -152,7 +152,7 @@ export function SupportChat() {
               event.preventDefault();
               handleSend();
             }}
-            className="border-t border-[#f0f2f5] p-4 dark:border-white/10"
+            className="border-t border-[var(--border-muted)] p-4 dark:border-white/10"
           >
             <label htmlFor={inputId} className="sr-only">Message to support</label>
             <div className="flex items-end gap-2">
@@ -170,18 +170,18 @@ export function SupportChat() {
                 disabled={isClosed}
                 aria-describedby={`${inputId}-hint`}
                 placeholder={isClosed ? "This conversation is closed." : "Type your message…"}
-                className="min-h-[44px] flex-1 resize-none rounded-xl border border-[#eef0f3] bg-white px-3 py-2.5 text-sm text-brand-dark outline-none transition focus:border-brand-red focus:ring-4 focus:ring-red-50 disabled:opacity-60 dark:border-white/10 dark:bg-[#1b1d22] dark:text-white dark:focus:ring-red-950/30"
+                className="min-h-[44px] flex-1 resize-none rounded-xl border border-[var(--border-muted)] bg-white px-3 py-2.5 text-sm text-brand-dark outline-none transition focus:border-brand-red focus:ring-4 focus:ring-brand-red/35 disabled:opacity-60 dark:border-white/10 dark:bg-black dark:text-white dark:focus:ring-brand-red/35"
               />
               <button
                 type="submit"
                 disabled={!trimmed || tooLong || isClosed}
                 aria-label="Send message"
-                className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-red text-white transition hover:bg-[#c90629] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-white transition hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Send className="size-4" aria-hidden="true" />
               </button>
             </div>
-            <p id={`${inputId}-hint`} className={cn("mt-1.5 text-[11px]", tooLong ? "font-bold text-brand-red" : "text-[#8f96a3]")}>
+            <p id={`${inputId}-hint`} className={cn("mt-1.5 text-[11px]", tooLong ? "font-bold text-brand-red" : "text-[var(--text-muted)]")}>
               {tooLong
                 ? `Messages can be up to ${MAX_MESSAGE_LENGTH} characters.`
                 : "Press Enter to send, Shift + Enter for a new line."}
@@ -192,3 +192,4 @@ export function SupportChat() {
     </SectionCard>
   );
 }
+

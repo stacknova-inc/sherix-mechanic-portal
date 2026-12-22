@@ -1,6 +1,7 @@
 "use client";
 
 import { Search, X } from "lucide-react";
+import { fieldClassName, fieldLabelClassName } from "@/features/dashboard/components/form-styles";
 import type { ServiceRequestFilters } from "@/features/requests/types";
 import type { FilterOption } from "@/features/requests/utils/service-request-filters";
 
@@ -15,10 +16,6 @@ interface RequestsHeaderProps {
   onFilterChange: (next: Partial<ServiceRequestFilters>) => void;
   onClearFilters: () => void;
 }
-
-const fieldClassName =
-  "h-10 w-full rounded-xl border border-[#eef0f3] bg-white px-3 text-sm font-semibold text-brand-dark outline-none transition focus:border-brand-red focus:ring-4 focus:ring-red-50 dark:border-white/10 dark:bg-[#1b1d22] dark:text-white dark:focus:ring-red-950/30";
-const labelClassName = "mb-1.5 block text-[11px] font-extrabold uppercase text-[#8a929e]";
 
 function FilterSelect({
   id,
@@ -37,7 +34,7 @@ function FilterSelect({
 }) {
   return (
     <div>
-      <label htmlFor={id} className={labelClassName}>
+      <label htmlFor={id} className={fieldLabelClassName}>
         {label}
       </label>
       <select
@@ -73,24 +70,25 @@ export function RequestsHeader({
   onClearFilters,
 }: RequestsHeaderProps) {
   return (
-    <div className="mb-8 mt-6 space-y-6">
-      <div className="flex flex-col gap-4 xl:flex-row xl:items-end">
-        <div className="mr-auto">
-          <h1 className="text-3xl font-extrabold tracking-tight text-brand-dark dark:text-white md:text-[34px]">
-            Service Requests
-          </h1>
-          <p className="mt-1 text-sm font-medium text-[#6f7784] dark:text-white/55">
-            Search the full history of Service Requests assigned to your company.
-          </p>
-        </div>
+    <div className="mb-6 space-y-5">
+      <div>
+        <h1 className="text-[30px] font-bold tracking-tight text-brand-dark dark:text-white md:text-[36px]">
+          Service Requests
+        </h1>
+        <p className="mt-2 text-[15px] text-[var(--text-muted)] dark:text-white/55">
+          Search the full history of Service Requests assigned to your company.
+        </p>
+      </div>
 
-        <div className="w-full xl:w-[320px]">
-          <label htmlFor="service-request-search" className="sr-only">
-            Search Service Requests
+      <fieldset className="dashboard-filter-panel grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <legend className="sr-only">Filter Service Requests</legend>
+        <div className="xl:col-span-2">
+          <label htmlFor="service-request-search" className={fieldLabelClassName}>
+            Search
           </label>
           <div className="relative">
             <Search
-              className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#8f96a3]"
+              className="absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-[var(--text-muted)]"
               aria-hidden="true"
             />
             <input
@@ -103,10 +101,7 @@ export function RequestsHeader({
             />
           </div>
         </div>
-      </div>
 
-      <fieldset className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <legend className="sr-only">Filter Service Requests</legend>
         <FilterSelect
           id="service-request-status"
           label="Status"
@@ -132,7 +127,7 @@ export function RequestsHeader({
           onChange={(paymentStatus) => onFilterChange({ paymentStatus })}
         />
         <div>
-          <label htmlFor="service-request-from" className={labelClassName}>
+          <label htmlFor="service-request-from" className={fieldLabelClassName}>
             From date
           </label>
           <input
@@ -145,7 +140,7 @@ export function RequestsHeader({
           />
         </div>
         <div>
-          <label htmlFor="service-request-to" className={labelClassName}>
+          <label htmlFor="service-request-to" className={fieldLabelClassName}>
             To date
           </label>
           <input
@@ -158,7 +153,7 @@ export function RequestsHeader({
           />
         </div>
         <div>
-          <label htmlFor="service-request-sort" className={labelClassName}>
+          <label htmlFor="service-request-sort" className={fieldLabelClassName}>
             Sort
           </label>
           <select
@@ -179,7 +174,7 @@ export function RequestsHeader({
         <button
           type="button"
           onClick={onClearFilters}
-          className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#eef0f3] bg-white px-4 text-xs font-extrabold text-[#4b535f] transition hover:border-brand-red hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:border-white/10 dark:bg-white/5 dark:text-white/80"
+          className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border-muted)] bg-white px-4 text-xs font-extrabold text-[var(--text-muted)] transition hover:border-brand-red hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:border-white/10 dark:bg-white/5 dark:text-white/80"
         >
           <X className="size-3.5" aria-hidden="true" />
           Clear search and filters

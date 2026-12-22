@@ -23,7 +23,7 @@ function DetailSection({ title, children }: { title: string; children: React.Rea
   return (
     <section
       aria-label={title}
-      className="rounded-xl border border-[#eef0f3] bg-white p-5 shadow-card dark:border-white/10 dark:bg-[#1b1d22]"
+      className="rounded-xl border border-[var(--border-muted)] bg-white p-5 shadow-card dark:border-white/10 dark:bg-black"
     >
       <h2 className="text-base font-extrabold text-brand-dark dark:text-white">{title}</h2>
       <dl className="mt-4 grid gap-4 sm:grid-cols-2">{children}</dl>
@@ -34,8 +34,8 @@ function DetailSection({ title, children }: { title: string; children: React.Rea
 function DetailItem({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-[11px] font-extrabold uppercase text-[#8a929e]">{label}</dt>
-      <dd className="mt-1 break-words text-sm font-semibold text-[#343a45] dark:text-white/80">
+      <dt className="text-[11px] font-extrabold uppercase text-[var(--text-muted)]">{label}</dt>
+      <dd className="mt-1 break-words text-sm font-semibold text-[var(--text-muted)] dark:text-white/80">
         {children}
       </dd>
     </div>
@@ -93,7 +93,7 @@ function ServiceRequestDetails({ request }: { request: CompanyServiceRequest }) 
           {formatMoney(request.amount, request.currency)}
         </DetailItem>
         <div className="sm:col-span-2">
-          <p className="text-xs font-semibold text-[#8f96a3]">
+          <p className="text-xs font-semibold text-[var(--text-muted)]">
             Fees, commission, payout split, and payout status are not part of this record yet; the
             &ldquo;Earnings breakdown&rdquo; below shows sample data until the backend provides them.
           </p>
@@ -113,7 +113,7 @@ export function ServiceRequestDetailPage({ requestId }: { requestId: string }) {
     <DashboardShell>
       <Link
         href="/requests"
-        className="mb-6 inline-flex items-center gap-2 rounded text-sm font-extrabold text-[#6f7784] transition hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white/60"
+        className="mb-6 inline-flex items-center gap-2 rounded text-sm font-extrabold text-[var(--text-muted)] transition hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white/60"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Back to Service Requests
@@ -130,7 +130,7 @@ export function ServiceRequestDetailPage({ requestId }: { requestId: string }) {
             <div
               key={index}
               aria-hidden="true"
-              className="h-48 animate-pulse rounded-xl bg-[#f1f3f6] dark:bg-white/10"
+              className="h-48 animate-pulse rounded-xl bg-white dark:bg-white/10"
             />
           ))}
         </div>

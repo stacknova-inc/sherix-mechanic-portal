@@ -22,10 +22,10 @@ interface EmployeeDetailsPageProps {
 function DetailItem({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-wide text-[#8f96a3]">
+      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
         {label}
       </p>
-      <p className="mt-1 text-sm font-semibold text-gray-900 dark:text-white">
+      <p className="mt-1 text-sm font-semibold text-[var(--text-muted)] dark:text-white">
         {value}
       </p>
     </div>
@@ -43,26 +43,26 @@ export function EmployeeDetailsPage({ employeeId }: EmployeeDetailsPageProps) {
       <button
         type="button"
         onClick={() => router.push("/employee")}
-        className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-[#6f7784] transition hover:text-brand-red dark:text-white/65"
+        className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-muted)] transition hover:text-brand-red dark:text-white/65"
       >
         <ArrowLeft size={16} />
         Back to Employees
       </button>
 
       {isLoading ? (
-        <div className="rounded-lg border border-[#eef0f3] bg-white p-8 shadow-card dark:border-white/10 dark:bg-[#1b1d22]">
-          <div className="h-6 w-48 animate-pulse rounded bg-gray-100 dark:bg-white/10" />
-          <div className="mt-4 h-4 w-72 animate-pulse rounded bg-gray-100 dark:bg-white/10" />
+        <div className="rounded-lg border border-[var(--border-muted)] bg-white p-8 shadow-card dark:border-white/10 dark:bg-black">
+          <div className="h-6 w-48 animate-pulse rounded bg-[var(--surface-subtle)] dark:bg-white/10" />
+          <div className="mt-4 h-4 w-72 animate-pulse rounded bg-[var(--surface-subtle)] dark:bg-white/10" />
         </div>
       ) : isError || !employee ? (
-        <div className="rounded-lg border border-red-100 bg-red-50 p-6 text-sm text-red-700">
+        <div className="rounded-lg border border-brand-red/25 bg-brand-red/10 p-6 text-sm text-brand-red">
           {error instanceof Error
             ? error.message
             : "Unable to load this employee. Please try again."}
         </div>
       ) : (
         <div className="space-y-6">
-          <section className="rounded-lg border border-[#eef0f3] bg-white p-6 shadow-card dark:border-white/10 dark:bg-[#1b1d22]">
+          <section className="rounded-lg border border-[var(--border-muted)] bg-white p-6 shadow-card dark:border-white/10 dark:bg-black">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
                 <img
@@ -74,7 +74,7 @@ export function EmployeeDetailsPage({ employeeId }: EmployeeDetailsPageProps) {
                   <h1 className="text-2xl font-extrabold text-brand-dark dark:text-white">
                     {employee.fullName}
                   </h1>
-                  <p className="text-sm text-[#6f7784] dark:text-white/55">
+                  <p className="text-sm text-[var(--text-muted)] dark:text-white/55">
                     {employee.email || "No email on file"}
                   </p>
                 </div>
@@ -92,7 +92,7 @@ export function EmployeeDetailsPage({ employeeId }: EmployeeDetailsPageProps) {
                     type="button"
                     onClick={() => setConfirmSuspend(true)}
                     disabled={isUpdatingStatus}
-                    className="rounded-md border border-amber-300 px-4 py-1.5 text-sm font-bold text-amber-700 hover:bg-amber-50 disabled:opacity-50 dark:border-amber-500/40 dark:text-amber-300 dark:hover:bg-amber-500/10"
+                    className="rounded-md border border-brand-red/25 px-4 py-1.5 text-sm font-bold text-brand-red hover:bg-brand-red/10 disabled:opacity-50 dark:border-brand-red/25 dark:text-brand-red dark:hover:bg-brand-red"
                   >
                     Suspend
                   </button>
@@ -101,7 +101,7 @@ export function EmployeeDetailsPage({ employeeId }: EmployeeDetailsPageProps) {
                     type="button"
                     onClick={() => void reactivateEmployee(employee.id).catch(() => undefined)}
                     disabled={isUpdatingStatus}
-                    className="rounded-md bg-emerald-600 px-4 py-1.5 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+                    className="rounded-md bg-brand-dark px-4 py-1.5 text-sm font-bold text-white hover:bg-black disabled:opacity-50"
                   >
                     {isUpdatingStatus ? "Saving..." : "Reactivate"}
                   </button>
@@ -110,7 +110,7 @@ export function EmployeeDetailsPage({ employeeId }: EmployeeDetailsPageProps) {
             </div>
           </section>
 
-          <section className="rounded-lg border border-[#eef0f3] bg-white p-6 shadow-card dark:border-white/10 dark:bg-[#1b1d22]">
+          <section className="rounded-lg border border-[var(--border-muted)] bg-white p-6 shadow-card dark:border-white/10 dark:bg-black">
             <h2 className="text-lg font-extrabold text-brand-dark dark:text-white">
               Contact &amp; Profile
             </h2>
@@ -133,12 +133,12 @@ export function EmployeeDetailsPage({ employeeId }: EmployeeDetailsPageProps) {
             </div>
           </section>
 
-          <section className="rounded-lg border border-[#eef0f3] bg-white p-6 shadow-card dark:border-white/10 dark:bg-[#1b1d22]">
+          <section className="rounded-lg border border-[var(--border-muted)] bg-white p-6 shadow-card dark:border-white/10 dark:bg-black">
             <h2 className="text-lg font-extrabold text-brand-dark dark:text-white">
               Service Specialties
             </h2>
             {employee.serviceSpecialties.length === 0 ? (
-              <p className="mt-3 text-sm text-[#6f7784] dark:text-white/55">
+              <p className="mt-3 text-sm text-[var(--text-muted)] dark:text-white/55">
                 No specialties assigned.
               </p>
             ) : (
@@ -157,12 +157,12 @@ export function EmployeeDetailsPage({ employeeId }: EmployeeDetailsPageProps) {
             )}
           </section>
 
-          <section className="rounded-lg border border-[#eef0f3] bg-white p-6 shadow-card dark:border-white/10 dark:bg-[#1b1d22]">
+          <section className="rounded-lg border border-[var(--border-muted)] bg-white p-6 shadow-card dark:border-white/10 dark:bg-black">
             <h2 className="text-lg font-extrabold text-brand-dark dark:text-white">
               Issues Handled
             </h2>
             {employee.issues.length === 0 ? (
-              <p className="mt-3 text-sm text-[#6f7784] dark:text-white/55">
+              <p className="mt-3 text-sm text-[var(--text-muted)] dark:text-white/55">
                 No issues assigned.
               </p>
             ) : (
@@ -170,7 +170,7 @@ export function EmployeeDetailsPage({ employeeId }: EmployeeDetailsPageProps) {
                 {employee.issues.map((issue) => (
                   <li
                     key={issue.id}
-                    className="rounded bg-[#f4f5f7] px-3 py-1 text-sm font-medium text-[#343a45] dark:bg-white/10 dark:text-white/80"
+                    className="rounded bg-white px-3 py-1 text-sm font-medium text-[var(--text-muted)] dark:bg-white/10 dark:text-white/80"
                   >
                     {issue.name}
                   </li>
@@ -202,3 +202,4 @@ export function EmployeeDetailsPage({ employeeId }: EmployeeDetailsPageProps) {
     </DashboardShell>
   );
 }
+

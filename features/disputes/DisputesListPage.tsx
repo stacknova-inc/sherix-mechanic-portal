@@ -8,7 +8,6 @@ import { LoadingSkeleton } from "@/features/dashboard/components/LoadingSkeleton
 import { PageHeader } from "@/features/dashboard/components/PageHeader";
 import { PaginationControls } from "@/features/dashboard/components/PaginationControls";
 import { QueryErrorState } from "@/features/dashboard/components/QueryErrorState";
-import { SampleDataBadge } from "@/features/dashboard/components/SampleDataBadge";
 import { fieldClassName } from "@/features/dashboard/components/form-styles";
 import { DashboardShell } from "@/features/dashboard/layouts/DashboardShell";
 import { useDisputes } from "@/features/disputes/hooks/useDisputes";
@@ -62,15 +61,14 @@ export function DisputesListPage() {
   }, [searchDraft]);
 
   return (
-    <DashboardShell>
+    <DashboardShell allowAuthenticatedUser>
       <PageHeader
         title="Disputes"
         description="Disputes raised on Service Requests assigned to your company."
-        actions={<SampleDataBadge />}
       />
 
-      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center">
-        <div role="group" aria-label="Filter disputes by status" className="flex flex-wrap gap-1 rounded-xl border border-[#eef0f3] bg-white p-1.5 shadow-card dark:border-white/10 dark:bg-[#1b1d22]">
+      <div className="dashboard-filter-panel mb-6 flex flex-col gap-4 lg:flex-row lg:items-center">
+        <div role="group" aria-label="Filter disputes by status" className="flex flex-wrap gap-1 rounded-xl bg-white p-1.5 dark:bg-white/[0.04]">
           {TABS.map((tab) => {
             const active = status === tab.value;
             return (
@@ -85,13 +83,13 @@ export function DisputesListPage() {
                 className={cn(
                   "flex h-9 items-center gap-2 rounded-lg px-4 text-xs font-extrabold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red",
                   active
-                    ? "bg-brand-dark text-white dark:bg-white dark:text-brand-dark"
-                    : "text-[#6f7784] hover:bg-[#f7f8fa] dark:text-white/60 dark:hover:bg-white/10",
+                    ? "bg-white text-brand-dark shadow-sm dark:bg-black dark:text-white"
+                    : "text-[var(--text-muted)] hover:bg-white dark:text-white/60 dark:hover:bg-white/10",
                 )}
               >
                 {tab.label}
                 {counts ? (
-                  <span className={cn("rounded-full px-1.5 text-[10px]", active ? "bg-white/15" : "bg-[#f4f5f7] dark:bg-white/10")}>
+                  <span className={cn("rounded-full px-1.5 text-[10px]", active ? "bg-white/15" : "bg-white dark:bg-white/10")}>
                     {counts[tab.countKey]}
                   </span>
                 ) : null}
@@ -102,7 +100,7 @@ export function DisputesListPage() {
         <div className="w-full lg:ml-auto lg:w-80">
           <label htmlFor="dispute-search" className="sr-only">Search disputes</label>
           <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#8f96a3]" aria-hidden="true" />
+            <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--text-muted)]" aria-hidden="true" />
             <input
               id="dispute-search"
               type="search"
@@ -117,7 +115,7 @@ export function DisputesListPage() {
 
       <section
         aria-label="Dispute list"
-        className="rounded-xl border border-[#eef0f3] bg-white shadow-card dark:border-white/10 dark:bg-[#1b1d22]"
+        className="dashboard-table-shell"
       >
         {query.isLoading ? (
           <LoadingSkeleton label="Loading disputes…" rows={6} className="p-5" />
@@ -139,10 +137,10 @@ export function DisputesListPage() {
         ) : (
           <div className={cn(query.isPlaceholderData && "opacity-60")} aria-busy={query.isFetching}>
             <div className="hidden overflow-x-auto lg:block">
-              <table className="w-full border-collapse text-left text-sm">
+              <table className="dashboard-data-table">
                 <caption className="sr-only">Disputes</caption>
                 <thead>
-                  <tr className="text-[11px] font-extrabold uppercase text-[#8a929e]">
+                  <tr>
                     <th scope="col" className="px-5 py-4">Dispute</th>
                     <th scope="col" className="px-3 py-4">Service Request</th>
                     <th scope="col" className="px-3 py-4">Customer</th>
@@ -153,23 +151,23 @@ export function DisputesListPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {disputes.map((dispute) => (
-                    <tr key={dispute.id} className="border-t border-[#f3f5f7] transition hover:bg-[#fbfcfd] dark:border-white/10 dark:hover:bg-white/[0.03]">
+                  {disputes.map((dispute, index) => (
+                    <tr key={dispute.id}>
                       <th scope="row" className="px-5 py-3 text-left">
                         <Link
                           href={disputeHref(dispute)}
                           className="rounded font-extrabold text-brand-dark underline-offset-4 hover:text-brand-red hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white"
                         >
-                          {dispute.reference}
+                          Dispute {(Math.max(1, pagination?.page ?? page) - 1) * PAGE_SIZE + index + 1}
                         </Link>
-                        <span className="block text-xs font-semibold text-[#8f96a3]">{dispute.category}</span>
+                        <span className="block text-xs font-semibold text-[var(--text-muted)]">{dispute.category}</span>
                       </th>
                       <td className="px-3 py-3">
                         <span className="block font-semibold">{dispute.serviceRequest.reference}</span>
-                        <span className="block text-xs text-[#8f96a3]">{dispute.serviceRequest.serviceName}</span>
+                        <span className="block text-xs text-[var(--text-muted)]">{dispute.serviceRequest.serviceName}</span>
                       </td>
-                      <td className="px-3 py-3 text-[#596170] dark:text-white/65">{dispute.customerName}</td>
-                      <td className="px-3 py-3 text-[#596170] dark:text-white/65">{dispute.mechanic.name}</td>
+                      <td className="px-3 py-3 text-[var(--text-muted)] dark:text-white/65">{dispute.customerName}</td>
+                      <td className="px-3 py-3 text-[var(--text-muted)] dark:text-white/65">{dispute.mechanic.name}</td>
                       <td className="px-3 py-3">
                         <StatusBadge status={dispute.status} />
                         <DueLabel dispute={dispute} />
@@ -177,7 +175,7 @@ export function DisputesListPage() {
                       <td className="whitespace-nowrap px-3 py-3 text-right font-semibold">
                         {formatMoney(dispute.amountInDispute, dispute.currency)}
                       </td>
-                      <td className="whitespace-nowrap px-5 py-3 text-[#596170] dark:text-white/65">{formatDate(dispute.openedAt)}</td>
+                      <td className="whitespace-nowrap px-5 py-3 text-[var(--text-muted)] dark:text-white/65">{formatDate(dispute.openedAt)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -185,22 +183,22 @@ export function DisputesListPage() {
             </div>
 
             <ul className="space-y-3 p-4 lg:hidden">
-              {disputes.map((dispute) => (
-                <li key={dispute.id} className="rounded-xl border border-[#eef0f3] p-4 dark:border-white/10">
+              {disputes.map((dispute, index) => (
+                <li key={dispute.id} className="rounded-xl border border-[var(--border-muted)] p-4 dark:border-white/10">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <Link href={disputeHref(dispute)} className="rounded font-extrabold text-brand-dark underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:text-white">
-                        {dispute.reference}
+                        Dispute {(Math.max(1, pagination?.page ?? page) - 1) * PAGE_SIZE + index + 1}
                       </Link>
-                      <p className="text-xs text-[#8f96a3]">{dispute.category}</p>
+                      <p className="text-xs text-[var(--text-muted)]">{dispute.category}</p>
                     </div>
                     <StatusBadge status={dispute.status} />
                   </div>
                   <dl className="mt-3 grid grid-cols-2 gap-3 text-xs">
-                    <div><dt className="font-extrabold text-[#8f96a3]">Service Request</dt><dd className="mt-1">{dispute.serviceRequest.reference}</dd></div>
-                    <div><dt className="font-extrabold text-[#8f96a3]">In dispute</dt><dd className="mt-1">{formatMoney(dispute.amountInDispute, dispute.currency)}</dd></div>
-                    <div><dt className="font-extrabold text-[#8f96a3]">Customer</dt><dd className="mt-1">{dispute.customerName}</dd></div>
-                    <div><dt className="font-extrabold text-[#8f96a3]">Mechanic</dt><dd className="mt-1">{dispute.mechanic.name}</dd></div>
+                    <div><dt className="font-extrabold text-[var(--text-muted)]">Service Request</dt><dd className="mt-1">{dispute.serviceRequest.reference}</dd></div>
+                    <div><dt className="font-extrabold text-[var(--text-muted)]">In dispute</dt><dd className="mt-1">{formatMoney(dispute.amountInDispute, dispute.currency)}</dd></div>
+                    <div><dt className="font-extrabold text-[var(--text-muted)]">Customer</dt><dd className="mt-1">{dispute.customerName}</dd></div>
+                    <div><dt className="font-extrabold text-[var(--text-muted)]">Mechanic</dt><dd className="mt-1">{dispute.mechanic.name}</dd></div>
                   </dl>
                   <div className="mt-2"><DueLabel dispute={dispute} /></div>
                 </li>

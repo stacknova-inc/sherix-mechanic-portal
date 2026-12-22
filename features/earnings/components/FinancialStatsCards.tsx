@@ -23,10 +23,10 @@ export function FinancialStatsCards({ title, periodLabel, stats, isLoading, erro
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label={`${title}${periodLabel ? `, ${periodLabel}` : ""}`}>
       {stats.map(({ title: statTitle, stat }) => (
-        <section key={statTitle} className="rounded-xl border border-[#eef0f3] bg-white p-5 shadow-card dark:border-white/10 dark:bg-[#1b1d22]">
+        <section key={statTitle} className="rounded-xl border border-[var(--border-muted)] bg-white p-5 shadow-card dark:border-white/10 dark:bg-black">
           <h2 className="text-sm font-extrabold text-brand-dark dark:text-white">{statTitle}</h2>
           <p className="mt-6 break-words text-xl font-bold tracking-tight text-brand-dark dark:text-white">{stat.formatted}</p>
-          <p className="mt-1 text-[11px] font-semibold text-[#7a828f] dark:text-white/50">{stat.label}</p>
+          <p className="mt-1 text-[11px] font-semibold text-[var(--text-muted)] dark:text-white/50">{stat.label}</p>
         </section>
       ))}
     </div>

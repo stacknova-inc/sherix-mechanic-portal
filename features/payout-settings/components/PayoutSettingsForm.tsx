@@ -57,7 +57,7 @@ export function PayoutSettingsForm({
       }}
       className="space-y-6"
     >
-      <div className="rounded-xl border border-[#eef0f3] bg-[#fbfcfd] p-4 text-sm text-[#596170] dark:border-white/10 dark:bg-white/[0.02] dark:text-white/65">
+      <div className="rounded-xl border border-[var(--border-muted)] bg-white p-4 text-sm text-[var(--text-muted)] dark:border-white/10 dark:bg-white/[0.02] dark:text-white/65">
         {settings.platform ? (
           <p>
             {settings.platform.entity ? `${settings.platform.entity} deducts` : "The platform deducts"} a <strong>{settings.platform.percent}% platform commission</strong>
@@ -85,7 +85,7 @@ export function PayoutSettingsForm({
             type="checkbox"
             checked={draft.settlementEnabled}
             onChange={(event) => onChange({ ...draft, settlementEnabled: event.target.checked })}
-            className="size-4 rounded border-gray-300 text-red-600 focus:ring-red-500"
+            className="size-4 rounded border-[var(--border-muted)] text-brand-red focus:ring-brand-red/35"
           />
           Pay mechanics automatically each settlement period
         </label>
@@ -105,7 +105,7 @@ export function PayoutSettingsForm({
             {visible.settlementPeriodDays ? (
               <FieldError id="settlement-period-error" message={visible.settlementPeriodDays} />
             ) : (
-              <p id="settlement-period-help" className="mt-1.5 text-xs text-[#8f96a3]">
+              <p id="settlement-period-help" className="mt-1.5 text-xs text-[var(--text-muted)]">
                 {SETTLEMENT_PERIOD_RANGE.min}–{SETTLEMENT_PERIOD_RANGE.max} days between payouts.
               </p>
             )}
@@ -124,7 +124,7 @@ export function PayoutSettingsForm({
             {visible.minPayoutAmount ? (
               <FieldError id="min-payout-error" message={visible.minPayoutAmount} />
             ) : (
-              <p id="min-payout-help" className="mt-1.5 text-xs text-[#8f96a3]">
+              <p id="min-payout-help" className="mt-1.5 text-xs text-[var(--text-muted)]">
                 Balances below this roll over to the next period.
               </p>
             )}
@@ -154,7 +154,7 @@ export function PayoutSettingsForm({
                     aria-describedby={error ? `${inputId}-error` : visible.splitTotal ? "split-total-error" : undefined}
                     className={cn(fieldClassName, "pr-10")}
                   />
-                  <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm font-extrabold text-[#8f96a3]" aria-hidden="true">%</span>
+                  <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm font-extrabold text-[var(--text-muted)]" aria-hidden="true">%</span>
                 </div>
                 <FieldError id={`${inputId}-error`} message={error} />
               </div>
@@ -164,7 +164,7 @@ export function PayoutSettingsForm({
         {visible.splitTotal ? (
           <FieldError id="split-total-error" message={visible.splitTotal} />
         ) : (
-          <p className="text-xs font-semibold text-[#8f96a3]" aria-live="polite">
+          <p className="text-xs font-semibold text-[var(--text-muted)]" aria-live="polite">
             Total: {Math.round(total * 100) / 100}%
           </p>
         )}
@@ -186,7 +186,7 @@ export function PayoutSettingsForm({
         <FieldError id="payout-reason-error" message={visible.reason} />
       </div>
 
-      <div className="flex flex-col-reverse gap-3 border-t border-[#f0f2f5] pt-5 dark:border-white/10 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-3 border-t border-[var(--border-muted)] pt-5 dark:border-white/10 sm:flex-row sm:justify-end">
         <button type="button" onClick={onReset} disabled={!isChanged || isPreviewing} className={secondaryButtonClassName}>
           Discard changes
         </button>
@@ -195,7 +195,7 @@ export function PayoutSettingsForm({
           Preview impact
         </button>
       </div>
-      {!isChanged ? <p className="text-right text-xs text-[#8f96a3]">Change a setting to preview its impact.</p> : null}
+      {!isChanged ? <p className="text-right text-xs text-[var(--text-muted)]">Change a setting to preview its impact.</p> : null}
     </form>
   );
 }

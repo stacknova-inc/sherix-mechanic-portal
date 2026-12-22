@@ -71,7 +71,7 @@ export function NotificationsMenu() {
         aria-controls={panelId}
         aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
         onClick={() => setOpen((current) => !current)}
-        className="relative flex size-9 items-center justify-center rounded-full border border-[#eef0f3] bg-white text-[#6f7784] transition hover:border-brand-red hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:border-white/10 dark:bg-white/5 dark:text-white/70"
+        className="relative flex size-9 items-center justify-center rounded-full border border-[var(--border-muted)] bg-white text-[var(--text-muted)] transition hover:border-brand-red hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red dark:border-white/10 dark:bg-white/5 dark:text-white/70"
       >
         <Bell className="size-4" aria-hidden="true" />
         {unreadCount > 0 ? (
@@ -89,9 +89,9 @@ export function NotificationsMenu() {
           id={panelId}
           role="dialog"
           aria-label="Latest notifications"
-          className="fixed inset-x-3 top-16 z-40 overflow-hidden rounded-xl bg-white shadow-[0_18px_45px_rgba(17,24,39,0.16)] ring-1 ring-black/5 dark:bg-[#202329] dark:ring-white/10 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[380px]"
+          className="fixed inset-x-3 top-16 z-40 overflow-hidden rounded-xl bg-white shadow-[0_18px_45px_rgba(0,0,0,0.16)] ring-1 ring-black/5 dark:bg-black dark:ring-white/10 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[380px]"
         >
-          <div className="flex items-center justify-between border-b border-[#f0f2f5] px-4 py-3 dark:border-white/10">
+          <div className="flex items-center justify-between border-b border-[var(--border-muted)] px-4 py-3 dark:border-white/10">
             <p className="text-sm font-extrabold text-brand-dark dark:text-white">
               Notifications{unreadCount > 0 ? ` · ${unreadCount} unread` : ""}
             </p>
@@ -108,21 +108,21 @@ export function NotificationsMenu() {
 
           <div className="max-h-[60vh] overflow-y-auto">
             {isLoading ? (
-              <p role="status" className="flex items-center justify-center gap-2 px-4 py-8 text-sm text-[#7d8490]">
+              <p role="status" className="flex items-center justify-center gap-2 px-4 py-8 text-sm text-[var(--text-muted)]">
                 <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                 Loading notifications…
               </p>
             ) : isError ? (
-              <div role="alert" className="px-4 py-6 text-center text-sm text-[#6f7784]">
+              <div role="alert" className="px-4 py-6 text-center text-sm text-[var(--text-muted)]">
                 Couldn&apos;t load notifications.{" "}
                 <button type="button" onClick={() => void refetchNotifications()} className="font-extrabold text-brand-red underline-offset-4 hover:underline">
                   Try again
                 </button>
               </div>
             ) : notifications.length === 0 ? (
-              <p className="px-4 py-8 text-center text-sm text-[#7d8490]">You&apos;re all caught up.</p>
+              <p className="px-4 py-8 text-center text-sm text-[var(--text-muted)]">You&apos;re all caught up.</p>
             ) : (
-              <ul className="divide-y divide-[#f3f5f7] dark:divide-white/10">
+              <ul className="divide-y divide-[var(--border-muted)] dark:divide-white/10">
                 {notifications.map((notification) => {
                   const link = getNotificationLink(notification);
                   const category = getNotificationCategoryLabel(getNotificationCategory(notification));
@@ -140,9 +140,9 @@ export function NotificationsMenu() {
                             {notification.title || category}
                           </p>
                           {notification.message ? (
-                            <p className="line-clamp-2 text-xs text-[#596170] dark:text-white/65">{notification.message}</p>
+                            <p className="line-clamp-2 text-xs text-[var(--text-muted)] dark:text-white/65">{notification.message}</p>
                           ) : null}
-                          <p className="mt-1 text-[10px] font-bold text-[#9aa1ac]">
+                          <p className="mt-1 text-[10px] font-bold text-[var(--text-muted)]">
                             {category} · <time dateTime={notification.createdAt}>{formatDateTime(notification.createdAt)}</time>
                           </p>
                           <div className="mt-1.5 flex flex-wrap gap-3 text-[11px] font-extrabold">
@@ -163,7 +163,7 @@ export function NotificationsMenu() {
                                 type="button"
                                 onClick={() => markAsRead(notification.id)}
                                 aria-label={`Mark as read: ${notification.title || category}`}
-                                className="rounded text-[#6f7784] underline-offset-4 hover:text-brand-red hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+                                className="rounded text-[var(--text-muted)] underline-offset-4 hover:text-brand-red hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
                               >
                                 Mark as read
                               </button>
@@ -181,7 +181,7 @@ export function NotificationsMenu() {
           <Link
             href="/notifications"
             onClick={() => setOpen(false)}
-            className="block border-t border-[#f0f2f5] px-4 py-3 text-center text-xs font-extrabold text-brand-red transition hover:bg-[#fbfcfd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red dark:border-white/10 dark:hover:bg-white/5"
+            className="block border-t border-[var(--border-muted)] px-4 py-3 text-center text-xs font-extrabold text-brand-red transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red dark:border-white/10 dark:hover:bg-white/5"
           >
             View all notifications
           </Link>

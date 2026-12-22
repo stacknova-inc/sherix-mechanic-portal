@@ -22,10 +22,10 @@ export function PayoutImpactPreviewPanel({ changes, preview, isSaving, onBack, o
   return (
     <div className="space-y-6">
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm">
+        <table className="dashboard-data-table">
           <caption className="sr-only">Proposed payout setting changes</caption>
           <thead>
-            <tr className="text-[11px] font-extrabold uppercase text-[#8a929e]">
+            <tr>
               <th scope="col" className="py-3 pr-3">Setting</th>
               <th scope="col" className="px-3 py-3">Current</th>
               <th scope="col" className="px-3 py-3">New</th>
@@ -35,7 +35,7 @@ export function PayoutImpactPreviewPanel({ changes, preview, isSaving, onBack, o
             {changes.map((change) => (
               <tr
                 key={change.label}
-                className={cn("border-t border-[#f3f5f7] dark:border-white/10", !change.changed && "text-[#8f96a3]")}
+                className={!change.changed ? "text-[var(--text-muted)]" : undefined}
               >
                 <th scope="row" className="py-3 pr-3 font-extrabold">
                   {change.label}
@@ -51,7 +51,7 @@ export function PayoutImpactPreviewPanel({ changes, preview, isSaving, onBack, o
         </table>
       </div>
 
-      <div className="flex gap-3 rounded-xl border border-[#d6e4ff] bg-[#f3f7ff] p-4 text-sm text-[#1e3a8a] dark:border-blue-500/20 dark:bg-blue-500/5 dark:text-blue-200">
+      <div className="flex gap-3 rounded-xl border border-[var(--border-muted)] bg-white p-4 text-sm text-[var(--text-muted)] dark:border-brand-red/25 dark:bg-brand-red dark:text-brand-red">
         <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         <div className="space-y-1">
           <p className="font-extrabold">Settled payouts will not change.</p>
@@ -73,9 +73,9 @@ export function PayoutImpactPreviewPanel({ changes, preview, isSaving, onBack, o
             {preview.entries.map((entry) => (
               <div
                 key={entry.label}
-                className="flex items-baseline justify-between gap-4 border-b border-dashed border-[#e5e8ee] py-1.5 dark:border-white/10"
+                className="flex items-baseline justify-between gap-4 border-b border-dashed border-[var(--border-muted)] py-1.5 dark:border-white/10"
               >
-                <dt className="text-[#596170] dark:text-white/60">{entry.label}</dt>
+                <dt className="text-[var(--text-muted)] dark:text-white/60">{entry.label}</dt>
                 <dd className="text-right font-semibold text-brand-dark dark:text-white">{entry.value}</dd>
               </div>
             ))}
@@ -83,7 +83,7 @@ export function PayoutImpactPreviewPanel({ changes, preview, isSaving, onBack, o
         </section>
       ) : null}
 
-      <div className="flex flex-col-reverse gap-3 border-t border-[#f0f2f5] pt-5 dark:border-white/10 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-3 border-t border-[var(--border-muted)] pt-5 dark:border-white/10 sm:flex-row sm:justify-end">
         <button type="button" onClick={onBack} disabled={isSaving} className={secondaryButtonClassName}>
           Back to edit
         </button>

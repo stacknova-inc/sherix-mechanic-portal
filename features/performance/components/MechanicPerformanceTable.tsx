@@ -80,10 +80,10 @@ export function MechanicPerformanceTable({ rows, scope, periodLabel }: MechanicP
   return (
     <>
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-full border-collapse text-left text-sm">
+        <table className="dashboard-data-table">
           <caption className="sr-only">Mechanic performance, {periodLabel}</caption>
           <thead>
-            <tr className="text-[11px] font-extrabold uppercase text-[#8a929e]">
+            <tr>
               {headings.map((heading) => (
                 <th key={heading} scope="col" className="px-5 py-4">
                   {heading}
@@ -96,8 +96,8 @@ export function MechanicPerformanceTable({ rows, scope, periodLabel }: MechanicP
               const cells = getRowCells(row, scope);
 
               return (
-                <tr key={row.mechanicKey} className="border-t border-[#f3f5f7] dark:border-white/10">
-                  <th scope="row" className="px-5 py-4 font-extrabold text-[#343a45] dark:text-white/85">
+                <tr key={row.mechanicKey}>
+                  <th scope="row" className="px-5 py-4 font-extrabold text-[var(--text-muted)] dark:text-white/85">
                     {row.mechanicId ? (
                       <Link href={`/employee/${encodeURIComponent(row.mechanicId)}`} className={linkClassName}>
                         {row.mechanicName}
@@ -109,7 +109,7 @@ export function MechanicPerformanceTable({ rows, scope, periodLabel }: MechanicP
                   <td className="px-5 py-4">{cells.assigned}</td>
                   <td className="px-5 py-4">{cells.completed}</td>
                   <td className="px-5 py-4">{cells.cancelled}</td>
-                  <td className="px-5 py-4 font-semibold text-[#343a45] dark:text-white/80">{cells.rate}</td>
+                  <td className="px-5 py-4 font-semibold text-[var(--text-muted)] dark:text-white/80">{cells.rate}</td>
                 </tr>
               );
             })}
@@ -124,10 +124,10 @@ export function MechanicPerformanceTable({ rows, scope, periodLabel }: MechanicP
           return (
             <li
               key={row.mechanicKey}
-              className="rounded-xl border border-[#eef0f3] p-4 dark:border-white/10"
+              className="rounded-xl border border-[var(--border-muted)] p-4 dark:border-white/10"
             >
               <p className="font-extrabold text-brand-dark dark:text-white">{row.mechanicName}</p>
-              <p className="text-[11px] font-semibold text-[#8f96a3]">{periodLabel}</p>
+              <p className="text-[11px] font-semibold text-[var(--text-muted)]">{periodLabel}</p>
               <dl className="mt-3 grid grid-cols-2 gap-3 text-xs">
                 {[
                   ["Assigned", cells.assigned],
@@ -136,7 +136,7 @@ export function MechanicPerformanceTable({ rows, scope, periodLabel }: MechanicP
                   ["Cancellation rate", cells.rate],
                 ].map(([term, value]) => (
                   <div key={String(term)}>
-                    <dt className="font-extrabold text-[#8f96a3]">{term}</dt>
+                    <dt className="font-extrabold text-[var(--text-muted)]">{term}</dt>
                     <dd className="mt-1 text-sm">{value}</dd>
                   </div>
                 ))}

@@ -62,7 +62,7 @@ export function EvidenceFilePicker({ files, onChange, disabled = false }: Eviden
   return (
     <div>
       <p className="text-sm font-extrabold text-brand-dark dark:text-white">Evidence (optional)</p>
-      <p id={helpId} className="mt-0.5 text-xs text-[#8f96a3]">
+      <p id={helpId} className="mt-0.5 text-xs text-[var(--text-muted)]">
         Photos or PDFs such as Service Request photos, invoices, or signed completion forms. Up to {EVIDENCE_RULES.maxFiles} files,{" "}
         {formatBytes(EVIDENCE_RULES.maxFileBytes)} each. JPG, PNG, WEBP, or PDF.
       </p>
@@ -80,12 +80,12 @@ export function EvidenceFilePicker({ files, onChange, disabled = false }: Eviden
         }}
         className={cn(
           "mt-3 flex flex-col items-center gap-2 rounded-xl border-2 border-dashed px-4 py-6 text-center transition",
-          isDragging ? "border-brand-red bg-red-50/60 dark:bg-brand-red/10" : "border-[#dfe3e9] dark:border-white/10",
+          isDragging ? "border-brand-red bg-brand-red/10 dark:bg-brand-red/10" : "border-[var(--border-muted)] dark:border-white/10",
           (disabled || atLimit) && "opacity-60",
         )}
       >
-        <Paperclip className="size-5 text-[#8f96a3]" aria-hidden="true" />
-        <p className="text-sm text-[#596170] dark:text-white/65">
+        <Paperclip className="size-5 text-[var(--text-muted)]" aria-hidden="true" />
+        <p className="text-sm text-[var(--text-muted)] dark:text-white/65">
           Drag files here, or{" "}
           <label
             htmlFor={inputId}
@@ -108,7 +108,7 @@ export function EvidenceFilePicker({ files, onChange, disabled = false }: Eviden
             />
           </label>
         </p>
-        <p className="text-xs text-[#8f96a3]" aria-live="polite">
+        <p className="text-xs text-[var(--text-muted)]" aria-live="polite">
           {files.length} of {EVIDENCE_RULES.maxFiles} files attached
         </p>
       </div>
@@ -124,17 +124,17 @@ export function EvidenceFilePicker({ files, onChange, disabled = false }: Eviden
       {files.length ? (
         <ul className="mt-3 grid gap-3 sm:grid-cols-2" aria-label="Files ready to submit">
           {files.map(({ id, file }) => (
-            <li key={id} className="flex items-center gap-3 rounded-xl border border-[#eef0f3] p-2 dark:border-white/10">
-              <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#f4f5f7] dark:bg-white/10">
+            <li key={id} className="flex items-center gap-3 rounded-xl border border-[var(--border-muted)] p-2 dark:border-white/10">
+              <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white dark:bg-white/10">
                 {isImageType(file.type) ? (
                   <ImagePreview file={file} />
                 ) : (
-                  <FileText className="size-6 text-[#8f96a3]" aria-hidden="true" />
+                  <FileText className="size-6 text-[var(--text-muted)]" aria-hidden="true" />
                 )}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-extrabold text-brand-dark dark:text-white" title={file.name}>{file.name}</p>
-                <p className="text-xs text-[#8f96a3]">{formatBytes(file.size)}</p>
+                <p className="text-xs text-[var(--text-muted)]">{formatBytes(file.size)}</p>
               </div>
               <button
                 type="button"
@@ -144,7 +144,7 @@ export function EvidenceFilePicker({ files, onChange, disabled = false }: Eviden
                   setErrors([]);
                 }}
                 aria-label={`Remove ${file.name}`}
-                className="flex size-8 shrink-0 items-center justify-center rounded-lg text-[#6f7784] transition hover:bg-[#f7f8fa] hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red disabled:opacity-50 dark:hover:bg-white/10"
+                className="flex size-8 shrink-0 items-center justify-center rounded-lg text-[var(--text-muted)] transition hover:bg-white hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red disabled:opacity-50 dark:hover:bg-white/10"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>

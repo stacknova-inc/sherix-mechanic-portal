@@ -19,22 +19,22 @@ export function ActiveRequestsTable({ requests, isLoading = false }: ActiveReque
   const activeRequests = requests.filter((request) => isOpenServiceRequest(request.status)).slice(0, MAX_ROWS);
 
   return (
-    <section>
-      <div className="mb-6 flex flex-wrap items-center gap-4">
-        <h3 className="mr-auto text-2xl font-extrabold dark:text-white">Active Requests</h3>
+    <section className="dashboard-table-shell">
+      <div className="flex flex-wrap items-center gap-4 px-6 pb-3 pt-6">
+        <h3 className="mr-auto text-[19px] font-bold tracking-tight dark:text-white">Active Requests</h3>
         <Link
           href="/requests"
-          className="flex h-9 items-center rounded-lg border border-[#eef0f3] px-5 text-xs font-extrabold text-[#6f7784] transition hover:border-brand-red hover:text-brand-red dark:border-white/10 dark:text-white/60"
+          className="flex h-9 items-center rounded-lg px-2 text-[13px] font-semibold text-[var(--text-muted)] underline-offset-4 transition hover:text-brand-red hover:underline dark:text-white/70"
         >
-          View All
+          See all
         </Link>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-[#eef0f3] bg-white shadow-card dark:border-white/10 dark:bg-[#1b1d22]">
-        <table className="w-full min-w-[700px] border-collapse text-left text-sm">
+      <div className="overflow-x-auto px-4 pb-4 sm:px-6">
+        <table className="dashboard-data-table min-w-[700px]">
           <caption className="sr-only">Active Service Requests</caption>
           <thead>
-            <tr className="text-[11px] font-extrabold uppercase text-[#8a929e]">
+            <tr>
               {["Customer", "Service", "Assigned Mechanic", "Date", "Status"].map((heading) => (
                 <th key={heading} scope="col" className="px-5 py-5">
                   {heading}
@@ -45,17 +45,17 @@ export function ActiveRequestsTable({ requests, isLoading = false }: ActiveReque
           <tbody>
             {isLoading ? (
               Array.from({ length: 4 }).map((_, index) => (
-                <tr key={index} className="border-t border-[#f3f5f7] dark:border-white/10">
+                <tr key={index} className="border-t border-[var(--border-muted)] dark:border-white/10">
                   {Array.from({ length: 5 }).map((__, cellIndex) => (
                     <td key={cellIndex} className="px-5 py-4">
-                      <div className="h-4 animate-pulse rounded bg-gray-100 dark:bg-white/10" />
+                      <div className="h-4 animate-pulse rounded bg-[var(--surface-subtle)] dark:bg-white/10" />
                     </td>
                   ))}
                 </tr>
               ))
             ) : activeRequests.length ? (
               activeRequests.map((request) => (
-                <tr key={request.id} className="border-t border-[#f3f5f7] dark:border-white/10">
+                <tr key={request.id}>
                   <td className="px-5 py-4">
                     <Link
                       href={getServiceRequestHref(request)}
@@ -63,10 +63,10 @@ export function ActiveRequestsTable({ requests, isLoading = false }: ActiveReque
                     >
                       {request.customerName ?? request.reference}
                     </Link>
-                    <p className="text-xs text-[#8f96a3]">{request.location ?? request.reference}</p>
+                    <p className="text-xs text-[var(--text-muted)]">{request.location ?? request.reference}</p>
                   </td>
                   <td className="px-5 py-4">
-                    <span className="rounded-full bg-[#f4f5f7] px-3 py-1 text-xs font-extrabold text-[#687386]">
+                    <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[var(--text-muted)]">
                       {request.serviceName ?? "Not available"}
                     </span>
                   </td>
@@ -78,8 +78,8 @@ export function ActiveRequestsTable({ requests, isLoading = false }: ActiveReque
                 </tr>
               ))
             ) : (
-              <tr className="border-t border-[#f3f5f7] dark:border-white/10">
-                <td colSpan={5} className="px-5 py-10 text-center text-sm font-semibold text-[#8f96a3]">
+              <tr>
+                <td colSpan={5} className="px-5 py-10 text-center text-sm font-semibold text-[var(--text-muted)]">
                   No active requests found.
                 </td>
               </tr>

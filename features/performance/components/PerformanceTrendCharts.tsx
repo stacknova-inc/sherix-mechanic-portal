@@ -22,9 +22,9 @@ interface PerformanceTrendChartsProps {
   periodLabel: string;
 }
 
-const AXIS_COLOR = "#8f96a3";
-const GRID_COLOR = "rgba(143, 150, 163, 0.2)";
-const BRAND_RED = "#e4072f";
+const AXIS_COLOR = "var(--text-muted)";
+const GRID_COLOR = "var(--border-muted)";
+const BRAND_RED = "#FD3030";
 
 function shortDate(value: string) {
   const [year, month, day] = value.split("-").map(Number);
@@ -43,10 +43,10 @@ function ChartFigure({
   fallback: React.ReactNode;
 }) {
   return (
-    <figure className="rounded-xl border border-[#eef0f3] p-4 dark:border-white/10">
+    <figure className="rounded-xl border border-[var(--border-muted)] p-4 dark:border-white/10">
       <figcaption>
         <span className="block text-sm font-extrabold text-brand-dark dark:text-white">{title}</span>
-        <span className="block text-xs font-semibold text-[#8f96a3]">{description}</span>
+        <span className="block text-xs font-semibold text-[var(--text-muted)]">{description}</span>
       </figcaption>
       {/* The chart is visual only; screen readers get the equivalent table below. */}
       <div className="mt-4 h-56" aria-hidden="true">
@@ -125,7 +125,7 @@ export function PerformanceTrendCharts({ trend, currency, bucket, periodLabel }:
               formatter={(value) => [formatRating(typeof value === "number" ? value : null), "Rating"]}
               labelFormatter={(label) => shortDate(String(label))}
             />
-            <Line type="monotone" dataKey="averageRating" stroke="#17191f" strokeWidth={2} dot={false} connectNulls={false} className="dark:[&_path]:stroke-white" />
+            <Line type="monotone" dataKey="averageRating" stroke="#000000" strokeWidth={2} dot={false} connectNulls={false} className="dark:[&_path]:stroke-white" />
           </LineChart>
         </ResponsiveContainer>
       </ChartFigure>

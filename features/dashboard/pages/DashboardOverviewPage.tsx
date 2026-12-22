@@ -5,6 +5,7 @@ import { CalendarDays, CheckCircle2, Clock3, UsersRound, Zap } from "lucide-reac
 import { ActiveRequestsTable } from "@/features/dashboard/components/ActiveRequestsTable";
 import { PageHeader } from "@/features/dashboard/components/PageHeader";
 import { StatCard } from "@/features/dashboard/components/StatCard";
+import { JobsCompletedChart } from "@/features/dashboard/components/JobsCompletedChart";
 import { useEmployees } from "@/features/dashboard/hooks/useEmployees";
 import { DashboardShell } from "@/features/dashboard/layouts/DashboardShell";
 import { EmployeesOnJobList } from "../components/EmployeesOnJobList";
@@ -68,7 +69,7 @@ export function DashboardOverviewPage() {
         description="Here's how the fleet is running today."
         actions={
           <>
-            <span className="flex h-9 items-center gap-2 rounded-lg border border-[#eef0f3] bg-white px-4 text-xs font-extrabold text-[#4d5562] dark:border-white/10 dark:bg-white/5 dark:text-white/70">
+            <span className="flex h-9 items-center gap-2 rounded-lg border border-[var(--border-muted)] bg-white px-4 text-xs font-extrabold text-[var(--text-muted)] dark:border-white/10 dark:bg-white/5 dark:text-white/70">
               <CalendarDays className="size-4" />
               {formattedToday}
             </span>
@@ -78,7 +79,7 @@ export function DashboardOverviewPage() {
                 className={`h-9 rounded-lg px-5 text-xs font-extrabold ${
                   tab === "Today"
                     ? "bg-brand-red text-white shadow-lg"
-                    : "bg-white text-[#596170] dark:bg-white/5 dark:text-white/70"
+                    : "bg-white text-[var(--text-muted)] dark:bg-white/5 dark:text-white/70"
                 }`}
               >
                 {tab}
@@ -88,7 +89,7 @@ export function DashboardOverviewPage() {
         }
       />
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-2 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {overviewStats.map((stat) => (
           <StatCard
             key={stat.label}
@@ -100,7 +101,7 @@ export function DashboardOverviewPage() {
         ))}
       </div>
 
-      <div className="mt-12 grid gap-8 xl:grid-cols-[1fr_440px]">
+      <div className="mt-8 grid gap-5 xl:grid-cols-[minmax(0,1.7fr)_minmax(320px,0.8fr)]">
         <ActiveRequestsTable
           requests={requests}
           isLoading={requestsQuery.isLoading}
@@ -111,7 +112,9 @@ export function DashboardOverviewPage() {
         />
       </div>
 
-      <footer className="mt-16 border-t border-[#eef0f3] py-6 text-xs text-[#6f7784] dark:border-white/10 dark:text-white/55">
+      <JobsCompletedChart requests={requests} />
+
+      <footer className="mt-16 border-t border-[var(--border-muted)] py-6 text-xs text-[var(--text-muted)] dark:border-white/10 dark:text-white/55">
         <div className="flex flex-col gap-4 md:flex-row md:items-center">
           <span>&copy; {currentYear} Sherix Mechanic Portal</span>
           <nav className="flex gap-6">
